@@ -1,0 +1,2037 @@
+<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A4F34"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Futsal Ekipe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style id="appcss">
+/* Layout: light single column on a mown-grass pitch backdrop; court-green hero; teams as bib colours; players as small shirts with initials. */
+:root{
+  --bg:#E3F1E6; --surface:#FFFFFF; --surface2:#F5F8F5; --ink:#0F1A15; --muted:#5D6C64; --line:#E0E7E1;
+  --accent:#0B7A4F; --accent-2:#13A06A; --accent-ink:#FFFFFF; --soft:#E3EEE7; --danger:#C2412D; --danger-soft:#FBE9E5; --warn:#9A6400; --warn-soft:#FFF3D6;
+  --hero1:#0A4F34; --hero2:#0E7A50; --hero-ink:#FFFFFF;
+  --t1:#FF6A13; --t2:#D9F213; --t3:#1F6FE5; --t4:#FFFFFF; --t-ink:#13201A; --t4-line:#AEBBB2;
+  --avbg:88%; --avfg:28%; --shadow:0 1px 2px rgba(15,26,21,.06),0 6px 20px rgba(15,26,21,.06);
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Plus Jakarta Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+button,.btn,.tabs,.chip,.pchip,.prow{-webkit-user-select:none;user-select:none}
+body{background-color:var(--bg);background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.38) 0 90px,transparent 90px 180px);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 900' preserveAspectRatio='xMidYMid slice' fill='none' stroke='%23ffffff' stroke-width='4' stroke-opacity='.85'%3E%3Crect x='30' y='30' width='540' height='840' rx='6'/%3E%3Cpath d='M30 450h540'/%3E%3Ccircle cx='300' cy='450' r='80'/%3E%3Ccircle cx='300' cy='450' r='5' fill='%23ffffff'/%3E%3Cpath d='M150 30v90a150 150 0 0 0 300 0V30M150 870v-90a150 150 0 0 1 300 0v90'/%3E%3Ccircle cx='300' cy='190' r='5' fill='%23ffffff'/%3E%3Ccircle cx='300' cy='710' r='5' fill='%23ffffff'/%3E%3Cpath d='M30 60a30 30 0 0 0 30-30M540 30a30 30 0 0 0 30 30M30 840a30 30 0 0 1 30 30M570 840a30 30 0 0 0-30 30'/%3E%3C/svg%3E") center/cover no-repeat;opacity:.9}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 56px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1rem;font-weight:700}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:16px;height:16px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 20px;color:var(--hero-ink);background:linear-gradient(135deg,var(--hero1),var(--hero2));box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.hero .court{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.hero > *:not(.court){position:relative}
+.hero .brand{display:flex;align-items:center;gap:10px}
+.hero .logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.hero .logo svg{width:24px;height:24px}
+.hero .kick{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:700}
+.hero h1{font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(2.1rem,7vw,3rem);line-height:.9;text-transform:uppercase;letter-spacing:.01em}
+.hero .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.hero .when{display:flex;align-items:center;gap:8px;font-weight:600;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:999px;font-size:.92rem;min-width:0}
+.hero .when span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bigcount{display:flex;align-items:baseline;gap:8px}
+.bigcount b{font-family:var(--display);font-weight:800;font-style:italic;font-size:3.4rem;line-height:.8;font-variant-numeric:tabular-nums}
+.bigcount span{font-weight:600;opacity:.8;font-size:.9rem}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:4px;background:var(--surface);padding:5px;border-radius:16px;box-shadow:var(--shadow);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tabs button{border:0;background:transparent;color:var(--muted);font:600 .82rem var(--body);padding:8px 4px;border-radius:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.tabs button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tabs button[aria-selected="true"]{background:var(--soft);color:var(--accent)}
+@media (min-width:560px){.tabs button{flex-direction:row;justify-content:center;gap:8px;font-size:.9rem;padding:10px 8px}}
+
+.card{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-h .t{display:flex;align-items:center;gap:10px}
+.card-h .t .ib{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 200px;min-width:0}
+.lbl{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.field{position:relative}
+.field .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.field input[type=text],.field input[type=password]{padding-left:42px}
+input[type=text],input[type=password],select,textarea{font:inherit;color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;transition:border-color .15s}
+input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:.92rem;transition:transform .1s,border-color .15s,background .15s}
+.btn:hover{border-color:var(--muted)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn.big{padding:13px 22px;font-size:1rem;border-radius:14px}
+.btn.danger{color:var(--danger)}
+.btn.ghost{border-color:transparent;background:var(--soft);color:var(--accent)}
+.btn.sm{padding:6px 11px;font-size:.82rem;border-radius:10px}
+.btn.wa{background:#25D366;border-color:#25D366;color:#06210F}
+.btn.vb{background:#7360F2;border-color:#7360F2;color:#fff}
+.seg{display:inline-flex;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:7px 15px;font-weight:700;cursor:pointer;border-radius:9px;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* avatars */
+.av{width:40px;height:40px;flex:none;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.18))}
+.av.lg{width:54px;height:54px}
+
+/* presence chips */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.pchip{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:7px 10px 7px 7px;cursor:pointer;font-weight:600;font-size:.9rem;text-align:left;min-width:0;transition:border-color .15s,background .15s}
+.pchip .av{width:34px;height:34px}
+.pchip .nm{flex:1;min-width:0;line-height:1.25;overflow-wrap:break-word}
+.pchip .ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;color:transparent}
+.pchip[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.pchip[aria-pressed="true"] .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pchip[aria-pressed="false"]{opacity:.7}
+
+/* tag chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:.86rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.no[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
+
+/* teams */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.team{border-radius:20px;overflow:hidden;background:var(--surface);border:1.5px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.team .hd{position:relative;padding:14px 16px;display:flex;align-items:center;gap:12px;color:var(--t-ink);overflow:hidden}
+.team .hd::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;border:14px solid rgba(255,255,255,.18)}
+.team.c0 .hd{background:var(--t1)} .team.c1 .hd{background:var(--t2)} .team.c2 .hd{background:var(--t3);color:#fff} .team.c3 .hd{background:var(--t4);border-bottom:1.5px dashed var(--t4-line)} .team.c3 .hd::after{border-color:rgba(0,0,0,.05)}
+.team .hd > div{min-width:0}
+.team .hd .jersey{background:rgba(255,255,255,.4);border-radius:16px;padding:5px;width:60px;height:60px}
+.team.c3 .hd .jersey{background:rgba(0,0,0,.05)}
+.team .hd h3{overflow-wrap:normal;font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(1.3rem,4.5vw,1.65rem);text-transform:uppercase;line-height:1;letter-spacing:.01em}
+.team .hd .sub{font-size:.8rem;font-weight:700;opacity:.75}
+.jersey{width:54px;height:54px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.team ol{list-style:none;margin:0;padding:6px 8px}
+.team li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px}
+.team li + li{border-top:1px solid var(--line)}
+.team li .nm{flex:1;min-width:0;font-weight:600;overflow-wrap:normal;word-break:normal}
+.team li select{width:auto;padding:5px 8px;font-size:.78rem;border-radius:9px}
+.gk{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px 3px 6px;border-radius:999px;background:var(--ink);color:var(--surface)}
+.team .ft{margin-top:auto;padding:12px 16px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;flex:1;max-width:120px}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.balance{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-weight:600;font-size:.92rem}
+.balance .ico{color:var(--accent)}
+
+.warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--ink);padding:11px 13px;border-radius:12px;font-size:.9rem}
+.warn .ico{color:var(--warn);margin-top:1px}
+.warn.err{background:var(--danger-soft)} .warn.err .ico{color:var(--danger)}
+
+/* player list */
+.plist{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;transition:background .15s}
+.prow:hover{background:var(--surface2)}
+.prow .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.prow .nm{font-weight:700;overflow-wrap:break-word}
+.prow .tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.tag .ico{width:12px;height:12px}
+.tag.bad{background:var(--danger-soft);color:var(--danger)}
+.tag.dark{background:var(--ink);color:var(--surface)}
+.ring{--p:50;width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--soft) 0)}
+.ring b{width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.ring.lg{width:60px;height:60px} .ring.lg b{width:48px;height:48px;font-size:1.4rem}
+
+/* editor */
+.editor{border:2px solid var(--accent);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:16px;background:var(--surface)}
+.ed-top{display:flex;align-items:center;gap:12px}
+.rate{display:flex;flex-direction:column;gap:10px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.rrow .ra{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;min-width:0}
+.rrow .ra .ib{width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.rrow.off{opacity:.5}
+.dots{display:flex;gap:4px}
+.dots button{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);font-weight:800;font-size:.8rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* settings */
+.attr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.attr:first-child{border-top:0}
+.attr .ib{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.attr .ib.bad{background:var(--danger-soft);color:var(--danger)}
+.attr label{font-weight:600;min-width:0}
+.attr .kind{font-size:.76rem;color:var(--muted);font-weight:500}
+.attr select{width:auto;padding:6px 8px}
+.switch{appearance:none;-webkit-appearance:none;width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)} .switch:checked::after{transform:translateX(16px)}
+@media (max-width:480px){.attr{grid-template-columns:auto auto minmax(0,1fr) auto}.attr .del{grid-column:3/-1;justify-self:start}}
+
+.empty{text-align:center;color:var(--muted);padding:28px 10px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.empty .big{width:84px;height:84px}
+.empty h2{color:var(--ink)}
+.note{color:var(--muted);font-size:.85rem;margin:0}
+.place{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--soft)}
+.place > .ico{color:var(--accent)}
+input[type=datetime-local]{font:inherit;color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px 10px 42px;width:100%;min-height:46px}
+.mapbox{background:var(--surface);border-radius:20px;padding:16px;width:min(720px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#map{height:min(52vh,420px);border-radius:14px;border:1.5px solid var(--line);background:var(--soft)}
+.mapres{display:flex;flex-direction:column;gap:4px}
+.mapres button{border:0;background:var(--surface2);text-align:left;padding:9px 12px;border-radius:10px;cursor:pointer;font:inherit;color:var(--ink)}
+.mapres button:hover{background:var(--soft)}
+.pchip.waiting{border-style:dashed}
+.pchip .wt{display:block;font-size:.72rem;color:var(--warn);font-weight:700}
+input[type=number]{font:inherit;color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.match-in input[type=number]{width:64px;text-align:center}
+.mlist{display:flex;flex-direction:column;gap:6px}
+.match{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.match b{font-family:var(--display);font-size:1.4rem;font-style:italic;font-variant-numeric:tabular-nums}
+.mt{padding:4px 10px;border-radius:8px;font-weight:700;font-size:.85rem;color:var(--t-ink);border:1px solid rgba(0,0,0,.12)}
+.mt.c0{background:var(--t1)} .mt.c1{background:var(--t2)} .mt.c2{background:var(--t3);color:#fff} .mt.c3{background:var(--t4)}
+.rsvp-cols{display:flex;flex-direction:column;gap:12px}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}
+.tbl th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+.tbl td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
+.tp{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.tp .av{width:28px;height:28px}
+.game{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.game:first-of-type{border-top:0}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.tabs button span{font-size:.78rem}
+@media (min-width:560px){.tabs button span{font-size:.88rem}}
+/* busy feedback */
+body.busy::after{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:60;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:bar 1s linear infinite}
+@keyframes bar{from{background-position:-50% 0}to{background-position:150% 0}}
+.busypill{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:61;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.btn:active{transform:scale(.95);filter:brightness(.95)}
+.btn.wide{width:100%}
+/* scoreboard */
+.scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;padding:14px;border-radius:18px;background:linear-gradient(160deg,#0A4F34,#0E7A50);color:#fff}
+.sbside{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sbteam{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:14px;padding:10px 6px;cursor:pointer;font:800 1rem var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.02em;color:var(--t-ink);min-width:0}
+.sbteam span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:clamp(.9rem,4.2vw,1.15rem)}
+.sbteam .jersey{width:44px;height:44px;filter:none;background:rgba(255,255,255,.45);border-radius:12px;padding:3px}
+.sbteam.c3 .jersey{background:rgba(0,0,0,.05)}
+.sbteam .ico{width:14px;height:14px;opacity:.6}
+.sbteam[disabled]{cursor:default}
+.sbteam.c0{background:var(--t1)} .sbteam.c1{background:var(--t2)} .sbteam.c2{background:var(--t3);color:#fff} .sbteam.c3{background:var(--t4)}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.12);border-radius:14px;padding:4px}
+.stepper button{width:44px;height:44px;border-radius:11px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.5rem;font-weight:700;cursor:pointer;touch-action:manipulation}
+.stepper button:active{background:rgba(255,255,255,.35)}
+.stepper b{font-family:var(--display);font-style:italic;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums;min-width:1.4ch;text-align:center}
+.sbcolon{font-family:var(--display);font-size:2.4rem;font-weight:800;align-self:end;padding-bottom:8px;opacity:.8}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px;border-radius:12px;background:var(--surface2)}
+.mrow .mt{text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.75}
+.mrow .mt.win{opacity:1;box-shadow:0 0 0 2px var(--ink) inset}
+.msc{font-family:var(--display);font-style:italic;font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums;padding:0 4px}
+.msc i{opacity:.5;padding:0 3px}
+.mrow.fresh{animation:fresh 1.2s ease}
+@keyframes fresh{0%{background:#C8F0D8;transform:scale(1.03)}100%{background:var(--surface2);transform:none}}
+/* members, votes, suggestions */
+.item{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--surface2)}
+.item-h{display:flex;align-items:center;gap:10px}
+.item-h .ib{width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.votes{display:flex;flex-wrap:wrap;gap:6px}
+.vote{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--muted)}
+.vote.yes{background:var(--soft);color:var(--accent)} .vote.no{background:var(--danger-soft);color:var(--danger)}
+.vote .ico{width:12px;height:12px}
+.sugs{display:flex;flex-direction:column;gap:8px}
+.sug{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--surface2)}
+.sugnums{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.85rem;color:var(--muted);margin-top:2px}
+.sugnums b{color:var(--ink)} .sugnums .arrow b{color:var(--accent);font-size:1rem}
+.sugbtns{display:flex;flex-direction:column;gap:6px}
+.keys{display:flex;flex-direction:column;gap:6px}
+.keyrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:var(--surface2)}
+.keyrow .nm{font-weight:600;min-width:0;overflow-wrap:break-word}
+.meline{display:flex;align-items:center;gap:12px}
+.rsvpbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rsvpbtns .btn{padding:12px 8px;white-space:nowrap}
+.pchip.quar{opacity:.45;cursor:not-allowed}
+.pchip.quar .wt{color:var(--danger)}
+/* phone layout: bottom tab bar, bigger touch targets */
+@media (max-width:700px){
+  .wrap{padding-block:10px calc(96px + env(safe-area-inset-bottom,0px));gap:12px}
+  .tabs{position:fixed;left:0;right:0;top:auto;bottom:0;border-radius:18px 18px 0 0;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px));box-shadow:0 -4px 24px rgba(15,26,21,.12);z-index:30}
+  .tabs button{padding:8px 0;font-size:.66rem;gap:2px}
+  .tabs button span{font-size:.66rem}
+  .tabs button .ico{width:22px;height:22px}
+  .hero{padding:16px;gap:12px;border-radius:18px}
+  .hero h1{font-size:2rem}
+  .bigcount b{font-size:2.6rem}
+  .card{padding:14px;border-radius:18px}
+  .btn{min-height:44px}
+  .btn.sm{min-height:36px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .stepper button{width:40px;height:40px}
+}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.stepn{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
+.bigcount span{line-height:1.15}
+.hero .hl{background:#D9F213;color:#13201A;font-weight:800;padding:10px 14px;border-radius:14px;font-size:1rem;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18);overflow-wrap:break-word}
+.eur{display:flex;align-items:center;gap:8px}
+.eur input{width:110px}
+.eur span{font-weight:800;font-size:1.1rem}
+.invite{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--soft)}
+.invite input{background:var(--surface)}
+.quick{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--soft)}
+.quick textarea{min-height:76px;background:var(--surface)}
+.share{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:700;z-index:20;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.overlay{position:fixed;inset:0;background:rgba(5,12,9,.8);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.overlay img{max-height:74vh;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.overlay p{color:#fff;margin:0;text-align:center;font-weight:600}
+.field input[type=text],.field input[type=password]{padding-left:42px}
+.team li.draggable{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.team li.draggable:hover{background:var(--surface2)}
+.team li .grip{color:var(--muted);display:grid;place-items:center;width:20px;flex:none}
+.team li.dragging{opacity:.35}
+.team.over{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.team ol.droparea{min-height:56px}
+.ghost{position:fixed;z-index:40;pointer-events:none;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--surface);box-shadow:0 12px 32px rgba(0,0,0,.28);font-weight:700;transform:rotate(-2deg)}
+.dragtip{display:flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion:no-preference){.team,.card{animation:rise .3s ease both}@keyframes rise{from{transform:translateY(6px)}to{transform:none}}}
+</style>
+<div id="app"></div>
+<script type="application/json" id="pub">{}</script>
+<script>
+(function(){
+"use strict";
+var MAIN = document.currentScript ? document.currentScript.textContent : "";
+var CSS = document.getElementById("appcss").textContent;
+var RESET = (document.head.querySelector("style") || {}).textContent || "";
+var FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">';
+var PUB = {};
+try { PUB = JSON.parse(document.getElementById("pub").textContent) || {}; } catch (e) { PUB = {}; }
+
+var TEAM_HEX = ["#FF6A13", "#D9F213", "#1F6FE5", "#FFFFFF"];
+var TEAM_INK = ["#13201A", "#13201A", "#FFFFFF", "#13201A"];
+var DEFAULT_TEAMS = ["Narančasti", "Žuti", "Plavi", "Bez markera"];
+var OLD_TEAMS = "Markeri|Bez markera|Zeleni|Plavi";
+var BIB = "M19 4h7c1 5 3 8 6 8s5-3 6-8h7c1 9 5 14 10 16v40H9V20c5-2 9-7 10-16z";
+var JERSEY = "M22 5 L11 9 L2 20 L10 29 L15 25 L15 59 L49 59 L49 25 L54 29 L62 20 L53 9 L42 5 C40 10 36 12 32 12 C28 12 24 10 22 5 Z";
+
+/* ---------- icons ---------- */
+var IC = {
+  ball: '<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5L7 18.5M8 10L3.5 8.5"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.5 2 5 4.9"/>',
+  sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 012-2h10"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 01-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1121 11.5z"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>',
+  scale: '<path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',
+  glove: '<path d="M7 21v-4.5L4.5 13a2 2 0 013-2.6L9 12V5a1.5 1.5 0 013 0v5V4a1.5 1.5 0 013 0v6V5.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6z"/>',
+  run: '<circle cx="15" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 11l4-3.5 4 1.5 2.5 3.5H20M10 7.5L8 14l-4 1"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  brain: '<path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 003 3h1V4zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-3 3h-1V4z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  pass: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  flame: '<path d="M12 21c-4 0-7-2.7-7-6.5 0-4 4-6 4-10 2.5 1.5 4 3.5 4.5 6 1-1 1.5-2 1.5-3 2 1.5 4 4 4 7 0 4-3 6.5-7 6.5z"/>',
+  bandage: '<rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M10.5 10.5h.01M13.5 13.5h.01M10.5 13.5h.01M13.5 10.5h.01"/>',
+  battery: '<rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2M6 10.5v3"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"/>',
+  refresh: '<path d="M20 11a8 8 0 00-14.9-3.9M4 4v4h4M4 13a8 8 0 0014.9 3.9M20 20v-4h-4"/>',
+  repeat: '<path d="M17 2l3 3-3 3M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 01-4 4H4"/>',
+  phone2: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/>'
+};
+function ic(n, cls) { return '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || IC.tag) + "</svg>"; }
+var ATTR_ICON = { run: "run", def: "shield", read: "brain", tech: "ball", shot: "target", pass: "pass", gkq: "glove", wantsGoal: "glove", leader: "star", nervous: "flame", selfish: "ball", easy: "bandage", tired: "battery" };
+function attrIcon(a) { return ATTR_ICON[a.id] || (a.type === "rate" ? "star" : "tag"); }
+function jersey(color, label) {
+  var fill = "var(--t" + (color + 1) + ")";
+  var ink = color === 2 ? "#fff" : "var(--t-ink)";
+  var txt = label != null ? '<text x="32" y="' + (color === 3 ? 44 : 46) + '" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-style="italic" font-weight="800" font-size="22" style="fill:' + ink + '">' + label + "</text>" : "";
+  if (color === 3) {
+    return '<svg class="jersey" viewBox="0 0 64 64" aria-hidden="true"><path d="' + JERSEY + '" style="fill:' + fill + '" stroke="rgba(0,0,0,.4)" stroke-width="1.6" stroke-dasharray="3 2.5" stroke-linejoin="round"/>' +
+      '<path d="M22 5c2 5 6 7 10 7s8-2 10-7" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.2"/>' + txt + "</svg>";
+  }
+  return '<svg class="jersey" viewBox="0 0 64 64" aria-hidden="true"><defs><pattern id="mesh" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r=".75" fill="rgba(0,0,0,.14)"/></pattern></defs>' +
+    '<path d="' + BIB + '" style="fill:' + fill + '"/><path d="' + BIB + '" fill="url(#mesh)"/>' +
+    '<path d="' + BIB + '" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="2.2" stroke-linejoin="round"/>' + txt + "</svg>";
+}
+function hueOf(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+function initials(n) { var p = String(n || "?").replace(/\(.*?\)/g, "").trim().split(/\s+/); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : (p[0] || "")[1] || "")).toUpperCase(); }
+function avatar(name, cls, team) {
+  var fill, ink;
+  if (team != null) { fill = TEAM_HEX[team]; ink = TEAM_INK[team]; }
+  else { var h = hueOf(name || ""); fill = "hsl(" + h + ",62%,80%)"; ink = "hsl(" + h + ",55%,22%)"; }
+  return '<svg class="av' + (cls ? " " + cls : "") + '" viewBox="0 0 64 64" aria-hidden="true"><path d="' + JERSEY + '" fill="' + fill + '" stroke="rgba(0,0,0,.3)" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M22 5c2 5 6 7 10 7s8-2 10-7" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2.4"/>' +
+    '<text x="32" y="45" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="19" fill="' + ink + '">' + esc(initials(name)) + "</text></svg>";
+}
+function ring(s, cls) { return '<span class="ring' + (cls ? " " + cls : "") + '" style="--p:' + ((s - 1) / 4 * 100).toFixed(0) + '"><b>' + s.toFixed(1) + "</b></span>"; }
+var GRIP = '<svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
+var COURT = '<svg class="court" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.5"><rect x="10" y="10" width="380" height="180" rx="4"/><path d="M200 10v180"/><circle cx="200" cy="100" r="34"/><circle cx="200" cy="100" r="3" fill="#fff"/><path d="M10 40a60 60 0 0 1 0 120M390 40a60 60 0 0 0 0 120"/><circle cx="70" cy="100" r="3" fill="#fff"/><circle cx="330" cy="100" r="3" fill="#fff"/></svg>';
+
+function defaultAttrs() {
+  return [
+    { id: "run", name: "Trči, ima kondicije", type: "rate", on: true, w: 2 },
+    { id: "def", name: "Vraća se u obranu", type: "rate", on: true, w: 2 },
+    { id: "read", name: "Čita igru", type: "rate", on: true, w: 2 },
+    { id: "tech", name: "Tehnika, kontrola lopte", type: "rate", on: true, w: 1 },
+    { id: "shot", name: "Šut", type: "rate", on: true, w: 1 },
+    { id: "pass", name: "Dodaje, igra za ekipu", type: "rate", on: true, w: 1 },
+    { id: "gkq", name: "Kvaliteta na golu", type: "rate", on: false, w: 1 },
+    { id: "wantsGoal", name: "Može / želi na gol", type: "flag", on: true, w: 1, fixed: true },
+    { id: "leader", name: "Vođa, organizira igru", type: "flag", on: true, w: 1 },
+    { id: "nervous", name: "Svađa se, nervozan", type: "flag", on: true, w: 1, bad: true },
+    { id: "selfish", name: "Sebičan s loptom", type: "flag", on: true, w: 1, bad: true },
+    { id: "easy", name: "Igra lagano (ozljeda, godine)", type: "flag", on: true, w: 1, bad: true },
+    { id: "tired", name: "Brzo se umori", type: "flag", on: false, w: 1, bad: true }
+  ];
+}
+function normalize(d) {
+  var base = blankState();
+  if (d) for (var k in base) if (d[k] !== undefined) base[k] = d[k];
+  defaultAttrs().forEach(function (a) { if (!base.attrs.some(function (x) { return x.id === a.id; })) base.attrs.push(a); });
+  if (!base.teamNames || base.teamNames.join("|") === OLD_TEAMS) base.teamNames = DEFAULT_TEAMS.slice();
+  base.attrs.forEach(function (a) { if (a.id === "wantsGoal" && a.name === "Želi biti na golu") a.name = "Može / želi na gol"; });
+  if (!Array.isArray(base.venues)) base.venues = [];
+  if (!Array.isArray(base.history)) base.history = [];
+  if (base.inviteNote && !base.headline) { base.headline = base.inviteNote; } delete base.inviteNote;
+  if (!Array.isArray(base.matches)) base.matches = [];
+  return base;
+}
+function blankState() {
+  return { v: 1, attrs: defaultAttrs(), players: [], conflicts: [], teamNames: DEFAULT_TEAMS.slice(), teamCount: 2, present: [], termin: "", when: "", place: null, venues: [], draft: null, cap: 0, dur: 90, repeat: false, history: [], autoAdj: true, eventId: "", matches: [] };
+}
+
+var S = blankState();
+var ui = { imp: null, tab: "danas", edit: null, q: "", owner: false, loading: true, dbErr: "", local: false, login: false, pinErr: "" };
+var LS_KEY = "futsal_ekipe_state", PIN_KEY = "futsal_ekipe_pin";
+var GAS = typeof google !== "undefined" && google.script && google.script.run;
+function gas(fn) {
+  var args = [].slice.call(arguments, 1);
+  busy(true);
+  return new Promise(function (res, rej) {
+    var r = google.script.run.withSuccessHandler(function (x) { busy(false); res(x); }).withFailureHandler(function (e) { busy(false); rej(e); });
+    r[fn].apply(r, args);
+  });
+}
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function pinHash(s) { var h = 5381, t = "fe-salt:" + s; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return String(h); }
+var cap = { user: null, db: null, ref: null, art: null, dl: null };
+try { var st = sessionStorage.getItem("fe_tab"); if (st) { ui.tab = st; sessionStorage.removeItem("fe_tab"); } } catch (e) {}
+
+var app = document.getElementById("app");
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function uid() { return "p" + Math.random().toString(36).slice(2, 9); }
+function byId(id) { for (var i = 0; i < S.players.length; i++) if (S.players[i].id === id) return S.players[i]; return null; }
+function rateAttrs() { return S.attrs.filter(function (a) { return a.type === "rate" && a.on; }); }
+function flagAttrs() { return S.attrs.filter(function (a) { return a.type === "flag" && a.on; }); }
+function scoreOf(p) {
+  var s = 0, w = 0;
+  rateAttrs().forEach(function (a) { var v = (p.r && p.r[a.id]) || 3; s += v * a.w; w += a.w; });
+  var base = w ? s / w : 3;
+  return Math.max(1, Math.min(5, base + (S.autoAdj ? (p.adj || 0) : 0)));
+}
+/* who plays: first `cap` of the present list, the rest wait */
+function presentIds() { return S.present.filter(byId); }
+function playingIds() { var a = presentIds(); return S.cap > 0 ? a.slice(0, S.cap) : a; }
+function waitingIds() { var a = presentIds(); return S.cap > 0 ? a.slice(S.cap) : []; }
+function key2(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
+function hasConflict(a, b) { return S.conflicts.indexOf(key2(a, b)) >= 0; }
+function teamName(i) { return (S.teamNames && S.teamNames[i]) || DEFAULT_TEAMS[i]; }
+
+/* ---------- toast ---------- */
+var tTimer;
+function toast(msg) {
+  var el = document.querySelector(".toast");
+  if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.innerHTML = ic("check", "sm") + "<span></span>"; el.querySelector("span").textContent = msg; el.hidden = false;
+  clearTimeout(tTimer); tTimer = setTimeout(function () { el.hidden = true; }, 2600);
+}
+
+/* ---------- save ---------- */
+var saveTimer = null, saving = Promise.resolve();
+function save() {
+  if (ui.local && ui.owner) { clearTimeout(saveTimer); saveTimer = setTimeout(flush, 300); return; }
+  if (!cap.ref) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 700);
+}
+function flush() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (ui.gas && ui.owner) {
+    var body = JSON.stringify(S);
+    saving = saving.then(function () { return gas("saveState", ui.pin, body); }).then(function (r) { if (r && r.error) toast(r.error); }).catch(function () { toast("Spremanje na Google Disk nije uspjelo. Provjeri vezu."); });
+    return saving;
+  }
+  if (ui.local && ui.owner) { if (!lsSet(LS_KEY, JSON.stringify(S))) toast("Spremanje u preglednik nije uspjelo."); return Promise.resolve(); }
+  if (!cap.ref) return Promise.resolve();
+  var data = JSON.parse(JSON.stringify(S));
+  saving = saving.then(function () { return cap.ref.set(data); }).catch(function () { toast("Spremanje nije uspjelo. Provjeri vezu i pokušaj ponovno."); });
+  return saving;
+}
+
+/* ---------- team generator ---------- */
+function makeTeams(ids, k) {
+  var P = ids.map(byId).filter(Boolean);
+  var n = P.length;
+  if (n < k * 2) return null;
+  var RA = rateAttrs(), FA = flagAttrs().filter(function (a) { return a.id !== "wantsGoal"; });
+  var sc = P.map(scoreOf);
+  var rv = P.map(function (p) { return RA.map(function (a) { return (p.r && p.r[a.id]) || 3; }); });
+  var fv = P.map(function (p) { return FA.map(function (a) { return p.f && p.f[a.id] ? 1 : 0; }); });
+  var gk = P.map(function (p) { return p.f && p.f.wantsGoal ? 1 : 0; });
+  var gq = P.map(function (p, i) { return gk[i] ? ((p.r && p.r.gkq) || 3) : 0; });
+  var totalGk = gk.reduce(function (a, b) { return a + b; }, 0);
+  var conf = [];
+  for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) if (hasConflict(P[i].id, P[j].id)) conf.push([i, j]);
+
+  function variance(arr) { var m = 0; arr.forEach(function (x) { m += x; }); m /= arr.length; var v = 0; arr.forEach(function (x) { v += (x - m) * (x - m); }); return v / arr.length; }
+  function cost(as) {
+    var cnt = new Array(k).fill(0), sum = new Array(k).fill(0), g = new Array(k).fill(0), gqs = new Array(k).fill(0);
+    var ra = RA.map(function () { return new Array(k).fill(0); }), fa = FA.map(function () { return new Array(k).fill(0); });
+    for (var i = 0; i < n; i++) {
+      var t = as[i]; cnt[t]++; sum[t] += sc[i]; g[t] += gk[i]; gqs[t] += gq[i];
+      for (var a = 0; a < RA.length; a++) ra[a][t] += rv[i][a];
+      for (var b = 0; b < FA.length; b++) fa[b][t] += fv[i][b];
+    }
+    var c = variance(sum.map(function (s, t) { return s / cnt[t]; })) * 80;
+    for (var a2 = 0; a2 < RA.length; a2++) c += variance(ra[a2].map(function (s, t) { return s / cnt[t]; })) * 6 * RA[a2].w;
+    for (var b2 = 0; b2 < FA.length; b2++) c += (Math.max.apply(null, fa[b2]) - Math.min.apply(null, fa[b2])) * 4 * FA[b2].w;
+    for (var q = 0; q < conf.length; q++) if (as[conf[q][0]] === as[conf[q][1]]) c += 1000;
+    if (totalGk) {
+      var target = Math.min(2, Math.floor(totalGk / k));
+      g.forEach(function (x) { if (x < target) c += 45 * (target - x); });
+      c += (Math.max.apply(null, g) - Math.min.apply(null, g)) * 12;
+      c += variance(gqs) * 1.5;
+    }
+    return c;
+  }
+  var results = {};
+  for (var r = 0; r < 60; r++) {
+    var order = P.map(function (_, i) { return i; });
+    for (var s = n - 1; s > 0; s--) { var x = Math.floor(Math.random() * (s + 1)); var tmp = order[s]; order[s] = order[x]; order[x] = tmp; }
+    var as = new Array(n);
+    order.forEach(function (pi, pos) { as[pi] = pos % k; });
+    var cur = cost(as), improved = true, guard = 0;
+    while (improved && guard++ < 200) {
+      improved = false;
+      for (var a = 0; a < n; a++) for (var b = a + 1; b < n; b++) {
+        if (as[a] === as[b]) continue;
+        var ta = as[a]; as[a] = as[b]; as[b] = ta;
+        var nc = cost(as);
+        if (nc < cur - 1e-9) { cur = nc; improved = true; } else { ta = as[a]; as[a] = as[b]; as[b] = ta; }
+      }
+    }
+    var teams = []; for (var t = 0; t < k; t++) teams.push([]);
+    as.forEach(function (t, i) { teams[t].push(P[i].id); });
+    var canon = teams.map(function (tm) { return tm.slice().sort().join(","); }).sort().join("/");
+    if (!results[canon]) results[canon] = { cost: cur, teams: teams };
+  }
+  var list = Object.keys(results).map(function (k2) { return results[k2]; }).sort(function (a, b) { return a.cost - b.cost; });
+  var best = list[0].cost, lim = best + Math.max(1.5, best * 0.25);
+  var good = list.filter(function (x) { return x.cost <= lim; }).slice(0, 6);
+  var pick = good[Math.floor(Math.random() * good.length)];
+  return pick.teams.map(function (ids2) { return { ids: ids2 }; });
+}
+
+function gkCount(ids) { return ids.filter(function (id) { var p = byId(id); return p && p.f && p.f.wantsGoal; }).length; }
+function sortedTeam(ids) {
+  return ids.slice().sort(function (a, b) {
+    var pa = byId(a), pb = byId(b);
+    return (pa ? pa.name : "").localeCompare(pb ? pb.name : "", "hr");
+  });
+}
+var DAYS = ["Nedjelja", "Ponedjeljak", "Utorak", "Srijeda", "Četvrtak", "Petak", "Subota"];
+function fmtWhen(v) {
+  if (!v) return "";
+  var d = new Date(v); if (isNaN(d)) return "";
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  return DAYS[d.getDay()] + ", " + d.getDate() + ". " + (d.getMonth() + 1) + ". u " + z(d.getHours()) + ":" + z(d.getMinutes());
+}
+function terminLabel() { return fmtWhen(S.when) || S.termin || ""; }
+function mapsUrl(pl) {
+  if (!pl) return "";
+  if (pl.lat != null && pl.lng != null) return "https://www.google.com/maps/search/?api=1&query=" + pl.lat + "," + pl.lng;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(pl.name || "");
+}
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function toInput(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+function gcalUrl(info) {
+  if (!info || !info.when) return "";
+  var d = new Date(info.when); if (isNaN(d)) return "";
+  var e = new Date(d.getTime() + (info.dur || 90) * 60000);
+  function f(x) { return x.getFullYear() + pad2(x.getMonth() + 1) + pad2(x.getDate()) + "T" + pad2(x.getHours()) + pad2(x.getMinutes()) + "00"; }
+  var tz = "Europe/Zagreb"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (er) {}
+  var pl = info.place || {};
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Futsal") + "&dates=" + f(d) + "/" + f(e) + "&ctz=" + encodeURIComponent(tz) +
+    (pl.name ? "&location=" + encodeURIComponent(pl.name) : "") + "&details=" + encodeURIComponent(pl.name ? "Karta: " + mapsUrl(pl) : "Futsal s ekipom");
+}
+function nextWeek() {
+  var d = S.when ? new Date(S.when) : new Date();
+  if (isNaN(d)) d = new Date();
+  var now = Date.now();
+  do { d = new Date(d.getTime() + 7 * 864e5); } while (d.getTime() < now);
+  S.when = toInput(d); S.draft = null; S.present = []; S.matches = []; S.eventId = "";
+}
+function autoAdvance() {
+  if (!S.repeat || !S.when) return;
+  var d = new Date(S.when); if (isNaN(d)) return;
+  if (Date.now() < d.getTime() + (S.dur || 90) * 60000 + 6 * 36e5) return;
+  if (S.matches.length) { ui.pastWarn = true; return; }
+  nextWeek(); save(); toast("Postavljen sljedeći termin: " + fmtWhen(S.when));
+}
+function onLoaded() { ui.pastWarn = false; autoAdvance(); }
+/* results: each match is {a, b, ga, gb} with team indexes; the rating correction is replayed over the whole history */
+function recomputeAdj() {
+  S.players.forEach(function (p) { p.adj = 0; });
+  S.history.forEach(function (g) {
+    (g.matches || []).forEach(function (m) {
+      var A = (g.teams[m.a] || {}).ids || [], B = (g.teams[m.b] || {}).ids || [];
+      var pa = A.map(byId).filter(Boolean), pb = B.map(byId).filter(Boolean);
+      if (!pa.length || !pb.length) return;
+      var avg = function (arr) { return arr.reduce(function (s2, p) { return s2 + scoreOf(p); }, 0) / arr.length; };
+      var exp = 1 / (1 + Math.pow(10, (avg(pb) - avg(pa)) / 0.8));
+      var act = m.ga > m.gb ? 1 : m.ga < m.gb ? 0 : 0.5;
+      var marg = Math.min(1.6, 1 + Math.abs(m.ga - m.gb) * 0.1);
+      var dlt = 0.06 * (act - exp) * marg;
+      pa.forEach(function (p) { p.adj = Math.max(-0.75, Math.min(0.75, (p.adj || 0) + dlt)); });
+      pb.forEach(function (p) { p.adj = Math.max(-0.75, Math.min(0.75, (p.adj || 0) - dlt)); });
+    });
+  });
+}
+function standings() {
+  var t = {};
+  S.history.forEach(function (g) {
+    (g.matches || []).forEach(function (m) {
+      [[m.a, m.ga, m.gb], [m.b, m.gb, m.ga]].forEach(function (x) {
+        ((g.teams[x[0]] || {}).ids || []).forEach(function (id) {
+          var r = t[id] || (t[id] = { id: id, u: 0, p: 0, n: 0, i: 0, gd: 0 });
+          r.u++; r.gd += x[1] - x[2];
+          if (x[1] > x[2]) r.p++; else if (x[1] < x[2]) r.i++; else r.n++;
+        });
+      });
+    });
+  });
+  return Object.keys(t).map(function (k) { return t[k]; }).filter(function (r) { return byId(r.id); })
+    .sort(function (a, b) { var pa = (a.p + a.n / 2) / a.u, pb = (b.p + b.n / 2) / b.u; return pb - pa || b.u - a.u || b.gd - a.gd; });
+}
+function teamAvg(ids) { var arr = ids.map(byId).filter(Boolean); return arr.reduce(function (a, p) { return a + scoreOf(p); }, 0) / (arr.length || 1); }
+function draftWarnings() {
+  var w = [];
+  if (!S.draft) return w;
+  S.draft.forEach(function (t) {
+    for (var i = 0; i < t.ids.length; i++) for (var j = i + 1; j < t.ids.length; j++)
+      if (hasConflict(t.ids[i], t.ids[j])) w.push({ err: true, msg: (byId(t.ids[i]) || {}).name + " i " + (byId(t.ids[j]) || {}).name + " su u istoj ekipi, a označio si da ne mogu igrati zajedno." });
+  });
+  var tot = S.draft.reduce(function (a, t) { return a + gkCount(t.ids); }, 0);
+  if (tot < S.draft.length * 2) w.push({ msg: tot ? "Samo " + tot + " prisutnih može na gol, pa neće svaka ekipa imati dvojicu. Mijenjajte se." : "Nitko od prisutnih nije označen da može na gol. Mijenjajte se." });
+  return w;
+}
+
+/* ---------- public payload & self publish ---------- */
+function buildPub(noTeams) {
+  var teams = (noTeams ? [] : S.draft || []).map(function (t, i) {
+    return { name: teamName(i), color: i, players: sortedTeam(t.ids).map(function (id) { var p = byId(id); return { n: p ? p.name : "?" }; }) };
+  });
+  var total = teams.reduce(function (a, t) { return a + t.players.length; }, 0);
+  if (!S.eventId) S.eventId = uid();
+  return { headline: (S.headline || "").trim(), price: priceNow(), apk: S.apk || "", termin: terminLabel(), when: S.when || "", dur: S.dur || 90, place: S.place || null, cap: S.cap || 0, eventId: S.eventId,
+    roster: S.players.filter(function (p) { return !isQ(p.id); }).map(function (p) { return { id: p.id, n: p.name }; }).sort(function (a, b) { return a.n.localeCompare(b.n, "hr"); }),
+    teams: teams, total: total, at: new Date().toISOString() };
+}
+function buildDoc(pub) {
+  var json = JSON.stringify(pub).replace(/</g, "\\u003c");
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>' +
+    '<title>Futsal Ekipe</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' + FONTS + '\n<style id="appcss">' + CSS + '</style>\n<div id="app"></div>\n<script type="application/json" id="pub">' + json + '<\/script>\n<script>' + MAIN + '<\/script>\n</body></html>';
+}
+function publishTeams(eventOnly) {
+  if (!S.draft && !eventOnly) { toast("Prvo složi ekipe."); return; }
+  if (ui.gas) {
+    var pubG = buildPub(eventOnly);
+    flush().then(function () { return gas("publish", ui.pin, JSON.stringify(pubG), JSON.stringify(presentIds())); }).then(function (r) {
+      if (r && r.error) { toast(r.error); return; }
+      PUB = pubG; save(); if (!eventOnly) ui.tab = "javno"; render(); toast(eventOnly ? "Prijave su otvorene. Pošalji prijateljima poveznicu." : "Ekipe su objavljene.");
+      gas("getRsvp").then(function (r) { ui.rsvp = r; render(); }, function () {});
+    }).catch(function () { toast("Objava nije uspjela. Pokušaj ponovno."); });
+    return;
+  }
+  if (ui.local) { toast("Objava za ostale radi na claude.ai ili Google Disku. Ovdje podijeli sliku ili tekst."); return; }
+  if (!cap.art) { toast("Objava nije dostupna u ovom prikazu."); return; }
+  var doc = buildDoc(buildPub(eventOnly));
+  flush().then(function () {
+    try { sessionStorage.setItem("fe_tab", "javno"); } catch (e) {}
+    return cap.art.publish(doc);
+  }).then(function () { toast("Ekipe su objavljene."); }).catch(function (e) {
+    var c = e && e.code;
+    if (c === "conflict") return;
+    if (c === "not_writer" || c === "not_granted") toast("Ovaj prikaz ne može objavljivati.");
+    else if (c === "rate_limited") toast("Previše objava zaredom. Pričekaj minutu.");
+    else toast("Objava nije uspjela. Pokušaj ponovno.");
+  });
+}
+
+/* ---------- share text & JPG ---------- */
+var DOT = ["🟠", "🟡", "🔵", "⚪"];
+function shareText(pub) {
+  var lines = ["⚽ Futsal"];
+  if (pub.headline) lines.push("🎉 " + pub.headline);
+  if (pub.termin) lines.push("📅 " + pub.termin);
+  if (pub.place && pub.place.name) lines.push("📍 " + pub.place.name + " " + mapsUrl(pub.place));
+  if (pub.price) lines.push("💶 " + fmtPrice(pub.price) + " po osobi");
+  lines.push("Nas je " + pub.total, "");
+  pub.teams.forEach(function (t) {
+    lines.push(DOT[t.color] + " " + t.name.toUpperCase() + " (" + t.players.length + ")");
+    t.players.forEach(function (p) { lines.push("  " + p.n); });
+    lines.push("");
+  });
+  return lines.join("\n").trim();
+}
+function fit(x, s, w) { if (x.measureText(s).width <= w) return s; while (s.length > 1 && x.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
+function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+/* ---------- picture helpers ---------- */
+var FONT_D = '"Barlow Condensed", "Arial Narrow", sans-serif', FONT_B = '"Plus Jakarta Sans", Arial, sans-serif';
+var PIN_PATH = "M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z", CAL_PATH = "M3 8a3 3 0 013-3h12a3 3 0 013 3v10a3 3 0 01-3 3H6a3 3 0 01-3-3zM3 10h18M8 3v4M16 3v4";
+function fmtPrice(n) { n = +n || 0; return (Math.round(n * 100) % 100 ? n.toFixed(2).replace(".", ",") : String(Math.round(n))) + " €"; }
+function priceNow() { return S.showPrice && +S.price > 0 ? +S.price : 0; }
+var MEASURE = document.createElement("canvas").getContext("2d");
+function drawBanner(x, X, Y, W, text, fs) {
+  x.font = "800 " + fs + "px " + FONT_B;
+  var lines = wrapLines(x, text, W - 64, 3), lh = fs + 12, h = lines.length * lh + 34;
+  x.save(); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowBlur = 16; x.shadowOffsetY = 4; x.fillStyle = "#D9F213"; roundRect(x, X, Y, W, h, 24); x.fill(); x.restore();
+  x.fillStyle = "#13201A"; x.font = "800 " + fs + "px " + FONT_B;
+  lines.forEach(function (l, i) { x.fillText(l, X + 32, Y + 17 + fs + i * lh); });
+  return h;
+}
+function bannerHeight(text, W, fs) { MEASURE.font = "800 " + fs + "px " + FONT_B; return wrapLines(MEASURE, text, W - 64, 3).length * (fs + 12) + 34; }
+function whenParts(when, fallback) {
+  var d = when ? new Date(when) : null;
+  if (!d || isNaN(d)) return { day: "", date: "", time: "", line: fallback || "" };
+  return { day: DAYS[d.getDay()], date: d.getDate() + ". " + (d.getMonth() + 1) + ". " + d.getFullYear() + ".", time: pad2(d.getHours()) + ":" + pad2(d.getMinutes()), line: fmtWhen(when) };
+}
+function wrapLines(x, text, maxW, maxLines) {
+  var words = String(text || "").split(/\s+/), lines = [], cur = "";
+  words.forEach(function (w) {
+    var t = cur ? cur + " " + w : w;
+    if (x.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; }
+  });
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = fit(x, lines[maxLines - 1] + "…", maxW); }
+  return lines.map(function (l) { return fit(x, l, maxW); });
+}
+function drawIcon(x, path, X, Y, size, color, width) {
+  x.save(); x.translate(X, Y); x.scale(size / 24, size / 24);
+  x.strokeStyle = color; x.lineWidth = width || 2.2; x.lineCap = "round"; x.lineJoin = "round"; x.stroke(new Path2D(path)); x.restore();
+}
+function drawPin(x, X, Y, size, color) {
+  x.save(); x.translate(X, Y); x.scale(size / 24, size / 24);
+  x.fillStyle = color; x.fill(new Path2D(PIN_PATH)); x.fillStyle = "#FFFFFF"; x.beginPath(); x.arc(12, 9, 3, 0, Math.PI * 2); x.fill(); x.restore();
+}
+function courtBg(x, W, H, top, bottom) {
+  var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, top); g.addColorStop(1, bottom);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(255,255,255,.035)"; for (var sy = 0; sy < H; sy += 160) x.fillRect(0, sy, W, 80);
+}
+function drawBib(x, color, X, Y, scale, rot, label) {
+  var bp = new Path2D(BIB), jp = new Path2D(JERSEY), shape = color === 3 ? jp : bp;
+  x.save(); x.translate(X, Y); x.rotate(rot || 0); x.scale(scale, scale); x.translate(-32, -32);
+  x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 8; x.shadowOffsetY = 4;
+  x.fillStyle = TEAM_HEX[color]; x.fill(shape); x.shadowColor = "transparent";
+  if (color !== 3) {
+    x.save(); x.clip(shape); x.fillStyle = "rgba(0,0,0,.13)";
+    for (var mx = 1.7; mx < 64; mx += 3.4) for (var my = 1.7; my < 64; my += 3.4) { x.beginPath(); x.arc(mx, my, .75, 0, Math.PI * 2); x.fill(); }
+    x.restore(); x.strokeStyle = "rgba(0,0,0,.38)"; x.lineWidth = 2.2; x.lineJoin = "round"; x.stroke(shape);
+  } else {
+    x.strokeStyle = "rgba(0,0,0,.38)"; x.lineWidth = 1.6; x.setLineDash([3, 2.5]); x.stroke(shape); x.setLineDash([]);
+    x.beginPath(); x.moveTo(22, 5); x.bezierCurveTo(24, 10, 28, 12, 32, 12); x.bezierCurveTo(36, 12, 40, 10, 42, 5); x.lineWidth = 2.2; x.strokeStyle = "rgba(0,0,0,.3)"; x.stroke();
+  }
+  if (label != null) { x.fillStyle = TEAM_INK[color]; x.textAlign = "center"; x.font = "italic 800 22px " + FONT_D; x.fillText(String(label), 32, color === 3 ? 44 : 46); x.textAlign = "left"; }
+  x.restore();
+}
+/* when / where strip used on both pictures */
+function drawInfoCards(x, X, Y, W, info) {
+  var wp = whenParts(info.when, info.termin), pl = info.place && info.place.name ? info.place.name : "";
+  var hasWhen = !!(wp.day || wp.line), hasWhere = !!pl;
+  if (!hasWhen && !hasWhere) return 0;
+  var gap = 20, H = 196, cw = hasWhen && hasWhere ? (W - gap) * 0.42 : W, pw = hasWhen && hasWhere ? W - gap - cw : W;
+  var card = function (cx, w) {
+    x.save(); x.shadowColor = "rgba(15,26,21,.14)"; x.shadowBlur = 24; x.shadowOffsetY = 6; x.fillStyle = "#FFFFFF"; roundRect(x, cx, Y, w, H, 28); x.fill(); x.restore();
+  };
+  var cx = X;
+  if (hasWhen) {
+    card(cx, cw);
+    drawIcon(x, CAL_PATH, cx + 28, Y + 26, 30, "#0B7A4F", 2.4);
+    x.fillStyle = "#0B7A4F"; x.font = "800 22px " + FONT_B; x.fillText("KADA", cx + 70, Y + 50);
+    if (wp.day) {
+      x.fillStyle = "#0F1A15"; x.font = "italic 800 58px " + FONT_D; x.fillText(fit(x, wp.day.toUpperCase(), cw - 56), cx + 28, Y + 116);
+      x.font = "700 30px " + FONT_B; x.fillStyle = "#5D6C64"; x.fillText(wp.date, cx + 28, Y + 160);
+      x.font = "italic 800 54px " + FONT_D; x.fillStyle = "#0B7A4F"; x.textAlign = "right"; x.fillText(wp.time, cx + cw - 28, Y + 164); x.textAlign = "left";
+    } else { x.fillStyle = "#0F1A15"; x.font = "800 36px " + FONT_B; wrapLines(x, wp.line, cw - 56, 2).forEach(function (l, i) { x.fillText(l, cx + 28, Y + 112 + i * 44); }); }
+    cx += cw + gap;
+  }
+  if (hasWhere) {
+    card(cx, pw);
+    drawPin(x, cx + 26, Y + 24, 34, "#FF6A13");
+    x.fillStyle = "#C2410C"; x.font = "800 22px " + FONT_B; x.fillText("GDJE IGRAMO", cx + 70, Y + 50);
+    x.fillStyle = "#0F1A15";
+    var fs = 46, lines;
+    do { x.font = "800 " + fs + "px " + FONT_B; lines = wrapLines(x, pl, pw - 56, 2); fs -= 2; } while (fs > 30 && lines.some(function (l) { return /…$/.test(l); }));
+    var lh = fs + 12;
+    lines.forEach(function (l, i) { x.fillText(l, cx + 28, Y + 104 + i * lh + (lines.length === 1 ? 14 : 0)); });
+  }
+  return H;
+}
+function splitName(n) {
+  var raw = String(n || "").trim(), extra = "", m = raw.match(/\s*(\(.*\))\s*$/);
+  if (m) { extra = m[1]; raw = raw.slice(0, m.index).trim(); }
+  var parts = raw.split(/\s+/);
+  return { first: parts[0] || raw, rest: (parts.slice(1).join(" ") + (extra ? " " + extra : "")).trim() };
+}
+
+/* ---------- teams picture ---------- */
+function drawJpg(pub) {
+  var W = 1080, pad = 56, rowH = 86, gap = 28;
+  var cols = pub.teams.length === 3 ? 1 : 2;
+  var colW = (W - pad * 2 - (cols - 1) * gap) / cols;
+  var heights = pub.teams.map(function (t) { return 150 + t.players.length * rowH + 22; });
+  var bodyH = 0;
+  if (cols === 1) bodyH = heights.reduce(function (a, b) { return a + b + gap; }, -gap);
+  else for (var r = 0; r < pub.teams.length; r += 2) bodyH += Math.max(heights[r], heights[r + 1] || 0) + (r ? gap : 0);
+  var info = { when: pub.when, termin: pub.termin, place: pub.place };
+  var hasInfo = !!((pub.when || pub.termin) || (pub.place && pub.place.name));
+  var hl = (pub.headline || "").trim(), hlH = hl ? bannerHeight(hl, W - pad * 2, 34) : 0;
+  var heroH = 250 + (hl ? hlH + 20 : 0), infoH = hasInfo ? 196 + 34 : 0;
+  var H = heroH + infoH + 40 + bodyH + 110;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var x = cv.getContext("2d");
+  x.fillStyle = "#E3F1E6"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "rgba(255,255,255,.38)"; for (var sy = 0; sy < H; sy += 180) x.fillRect(0, sy, W, 90);
+  // hero with painted court
+  var hh = heroH + (hasInfo ? 110 : 0);
+  var g = x.createLinearGradient(0, 0, W, hh); g.addColorStop(0, "#0A4F34"); g.addColorStop(1, "#0E7A50");
+  x.fillStyle = g; x.fillRect(0, 0, W, hh);
+  x.save(); x.beginPath(); x.rect(0, 0, W, hh); x.clip();
+  x.strokeStyle = "rgba(255,255,255,.14)"; x.lineWidth = 5;
+  x.strokeRect(30, 30, W - 60, hh + 60);
+  x.beginPath(); x.moveTo(W / 2, 30); x.lineTo(W / 2, hh); x.stroke();
+  x.beginPath(); x.arc(W / 2, hh / 2 + 20, 80, 0, Math.PI * 2); x.stroke();
+  x.restore();
+  x.fillStyle = "rgba(255,255,255,.75)"; x.font = "800 24px " + FONT_B;
+  x.fillText("F U T S A L   S   E K I P O M", pad + 4, 92);
+  x.fillStyle = "#FFFFFF"; x.font = "italic 800 120px " + FONT_D;
+  x.fillText("EKIPE", pad, 200);
+  var ekW = x.measureText("EKIPE").width;
+  drawBib(x, 0, W - pad - 230, 96, 1.3, -0.18); drawBib(x, 1, W - pad - 140, 86, 1.3, 0.04); drawBib(x, 2, W - pad - 50, 96, 1.3, 0.2);
+  // count chip
+  x.font = "800 28px " + FONT_B; var ct = pub.total + " igrača";
+  var tw = x.measureText(ct).width + 44;
+  x.fillStyle = "rgba(255,255,255,.16)"; roundRect(x, pad + ekW + 28, 150, tw, 52, 26); x.fill();
+  x.fillStyle = "#FFFFFF"; x.fillText(ct, pad + ekW + 50, 186);
+  if (pub.price) {
+    var pt = fmtPrice(pub.price) + " po osobi", pw2 = x.measureText(pt).width + 44, px2 = pad + ekW + 28 + tw + 12;
+    if (px2 + pw2 <= W - pad) { x.fillStyle = "rgba(255,255,255,.16)"; roundRect(x, px2, 150, pw2, 52, 26); x.fill(); x.fillStyle = "#FFFFFF"; x.fillText(pt, px2 + 22, 186); }
+    else { x.fillStyle = "rgba(255,255,255,.85)"; x.font = "700 26px " + FONT_B; x.fillText(pt, pad + 4, 232); }
+  }
+  if (hl) drawBanner(x, pad, 250, W - pad * 2, hl, 34);
+  var y = heroH;
+  if (hasInfo) { drawInfoCards(x, pad, y, W - pad * 2, info); y += infoH; }
+  y += 40;
+  var rowMax = 0;
+  pub.teams.forEach(function (t, i) {
+    var cx, cy, w = colW, h = heights[i];
+    if (cols === 1) { cx = pad; cy = y; y += h + gap; }
+    else {
+      cx = pad + (i % 2) * (colW + gap);
+      if (i % 2 === 0) { if (i) y += rowMax + gap; rowMax = Math.max(heights[i], heights[i + 1] || 0); }
+      cy = y; h = rowMax;
+    }
+    x.save(); x.shadowColor = "rgba(15,26,21,.12)"; x.shadowBlur = 24; x.shadowOffsetY = 6;
+    x.fillStyle = "#FFFFFF"; roundRect(x, cx, cy, w, h, 30); x.fill(); x.restore();
+    x.save(); roundRect(x, cx, cy, w, h, 30); x.clip();
+    x.fillStyle = TEAM_HEX[t.color]; x.fillRect(cx, cy, w, 128);
+    x.strokeStyle = t.color === 3 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.22)"; x.lineWidth = 22;
+    x.beginPath(); x.arc(cx + w - 20, cy - 10, 100, 0, Math.PI * 2); x.stroke();
+    if (t.color === 3) { x.strokeStyle = "#AEBBB2"; x.lineWidth = 3; x.setLineDash([12, 9]); x.beginPath(); x.moveTo(cx, cy + 128); x.lineTo(cx + w, cy + 128); x.stroke(); x.setLineDash([]); }
+    x.restore();
+    x.fillStyle = t.color === 3 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.42)"; roundRect(x, cx + 16, cy + 11, 106, 106, 22); x.fill();
+    drawBib(x, t.color, cx + 69, cy + 64, 1.5, 0, t.players.length);
+    x.fillStyle = TEAM_INK[t.color];
+    var fs = 56, tn = t.name.toUpperCase();
+    do { x.font = "italic 800 " + fs + "px " + FONT_D; fs -= 2; } while (fs > 30 && x.measureText(tn).width > w - 160);
+    x.fillText(fit(x, tn, w - 156), cx + 138, cy + 72);
+    x.font = "700 24px " + FONT_B; x.globalAlpha = .75;
+    x.fillText(t.players.length + " igrača", cx + 140, cy + 106); x.globalAlpha = 1;
+    // players: first name big and condensed, surname quieter
+    t.players.forEach(function (p, k) {
+      var py = cy + 146 + k * rowH, mid = py + rowH / 2;
+      if (k % 2 === 0) { x.fillStyle = "#F3F7F4"; roundRect(x, cx + 14, py + 4, w - 28, rowH - 8, 18); x.fill(); }
+      x.fillStyle = TEAM_HEX[t.color]; roundRect(x, cx + 28, mid - 22, 8, 44, 4); x.fill();
+      if (t.color === 3) { x.strokeStyle = "#AEBBB2"; x.lineWidth = 2; roundRect(x, cx + 28, mid - 22, 8, 44, 4); x.stroke(); }
+      var nm = splitName(p.n), nx = cx + 54, maxW = w - 54 - 30;
+      var f1 = 46; do { x.font = "italic 800 " + f1 + "px " + FONT_D; f1 -= 2; } while (f1 > 32 && x.measureText(nm.first.toUpperCase()).width > maxW * 0.62);
+      var first = fit(x, nm.first.toUpperCase(), maxW);
+      x.fillStyle = "#0F1A15"; x.fillText(first, nx, mid + 15);
+      if (nm.rest) {
+        var fw = x.measureText(first).width + 14;
+        x.font = "600 28px " + FONT_B; x.fillStyle = "#5D6C64";
+        if (fw < maxW - 40) x.fillText(fit(x, nm.rest, maxW - fw), nx + fw, mid + 13);
+      }
+    });
+  });
+  x.fillStyle = "#0B7A4F"; x.font = "italic 800 40px " + FONT_D;
+  x.fillText("VIDIMO SE NA TERENU!", pad, H - 46);
+  return cv;
+}
+
+/* ---------- invitation picture ---------- */
+function inviteInfo() { return { when: S.when, termin: S.termin, dur: S.dur || 90, place: S.place, cap: S.cap || 0, headline: (S.headline || "").trim(), price: priceNow() }; }
+function drawInvite(inf) {
+  var W = 1080, H = 1350, pad = 64;
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var x = cv.getContext("2d");
+  courtBg(x, W, H, "#073D28", "#0E7A50");
+  // pitch lines, vertical
+  x.save(); x.strokeStyle = "rgba(255,255,255,.12)"; x.lineWidth = 6;
+  x.strokeRect(40, 40, W - 80, H - 80);
+  x.beginPath(); x.moveTo(40, H / 2); x.lineTo(W - 40, H / 2); x.stroke();
+  x.beginPath(); x.arc(W / 2, H / 2, 120, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.arc(W / 2, 40, 190, 0, Math.PI); x.stroke();
+  x.beginPath(); x.arc(W / 2, H - 40, 190, Math.PI, Math.PI * 2); x.stroke();
+  x.restore();
+  drawBib(x, 0, W - 250, 140, 2.0, -0.22); drawBib(x, 1, W - 165, 122, 2.0, 0.06); drawBib(x, 2, W - 85, 150, 2.0, 0.3);
+  x.fillStyle = "#D9F213"; x.font = "800 28px " + FONT_B;
+  x.fillText("P O Z I V   N A   T E R M I N", pad, 120);
+  x.fillStyle = "#FFFFFF"; x.font = "italic 800 190px " + FONT_D;
+  x.fillText("FUTSAL", pad - 6, 300);
+  var wp = whenParts(inf.when, inf.termin), y = 360;
+  if (wp.day) {
+    x.fillStyle = "#D9F213"; x.font = "italic 800 100px " + FONT_D; x.fillText(wp.day.toUpperCase(), pad, y + 80);
+    x.fillStyle = "#FFFFFF"; x.font = "italic 800 200px " + FONT_D; x.fillText(wp.time, pad - 6, y + 262);
+    var tw2 = x.measureText(wp.time).width;
+    x.textAlign = "right"; x.font = "800 48px " + FONT_B; x.fillText(wp.date, W - pad, y + 200);
+    x.font = "700 30px " + FONT_B; x.fillStyle = "rgba(255,255,255,.75)"; x.fillText("trajanje " + inf.dur + " min", W - pad, y + 250); x.textAlign = "left";
+  } else {
+    x.fillStyle = "#FFFFFF"; x.font = "800 64px " + FONT_B;
+    wrapLines(x, wp.line || "Termin uskoro", W - pad * 2, 2).forEach(function (l, i) { x.fillText(l, pad, y + 90 + i * 80); });
+  }
+  // where card
+  var cy = 660, ch = 290;
+  x.save(); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 40; x.shadowOffsetY = 12; x.fillStyle = "#FFFFFF"; roundRect(x, pad, cy, W - pad * 2, ch, 40); x.fill(); x.restore();
+  drawPin(x, pad + 40, cy + 40, 56, "#FF6A13");
+  x.fillStyle = "#C2410C"; x.font = "800 30px " + FONT_B; x.fillText("GDJE IGRAMO", pad + 112, cy + 82);
+  var pl = inf.place && inf.place.name ? inf.place.name : "Mjesto javljamo uskoro";
+  x.fillStyle = "#0F1A15";
+  var fs = 64, lines;
+  do { x.font = "800 " + fs + "px " + FONT_B; lines = wrapLines(x, pl, W - pad * 2 - 80, 2); fs -= 2; } while (fs > 38 && lines.some(function (l) { return /…$/.test(l); }));
+  lines.forEach(function (l, i) { x.fillText(l, pad + 40, cy + (lines.length === 1 ? 200 : 168) + i * (fs + 16)); });
+  // chips
+  var chips = [];
+  if (inf.cap) chips.push(inf.cap + " mjesta");
+  if (inf.price) chips.push(fmtPrice(inf.price) + " po osobi");
+  var chx = pad, chy = cy + ch + 34;
+  x.font = "800 32px " + FONT_B;
+  chips.forEach(function (c) { var w = x.measureText(c).width + 52; x.fillStyle = "rgba(255,255,255,.16)"; roundRect(x, chx, chy, w, 64, 32); x.fill(); x.fillStyle = "#FFFFFF"; x.fillText(c, chx + 26, chy + 44); chx += w + 16; });
+  // note + call to action
+  var ny = chips.length ? chy + 94 : chy;
+  if (inf.headline) {
+    var fsH = 38; while (fsH > 26 && ny + bannerHeight(inf.headline, W - pad * 2, fsH) > H - 140) fsH -= 2;
+    drawBanner(x, pad, ny, W - pad * 2, inf.headline, fsH);
+  }
+  x.fillStyle = "#D9F213"; x.font = "italic 800 64px " + FONT_D;
+  x.fillText("JAVI SE AKO DOLAZIŠ!", pad, H - 76);
+  return cv;
+}
+function inviteText(inf) {
+  var lines = ["⚽ FUTSAL – poziv na termin"];
+  if (inf.headline) lines.push("🎉 " + inf.headline, "");
+  var w = fmtWhen(inf.when) || inf.termin;
+  if (w) lines.push("📅 " + w + " (" + inf.dur + " min)");
+  if (inf.place && inf.place.name) lines.push("📍 " + inf.place.name, "🗺️ " + mapsUrl(inf.place));
+  if (inf.cap) lines.push("👥 " + inf.cap + " mjesta");
+  if (inf.price) lines.push("💶 " + fmtPrice(inf.price) + " po osobi");
+  lines.push("", "Javi se ako dolaziš! 👍");
+  return lines.join("\n");
+}
+
+/* ---------- save / share any picture ---------- */
+function saveCanvas(make, name) {
+  var go = function () {
+    var cv = make();
+    cv.toBlob(function (blob) {
+      if (!blob) { toast("Slika se nije mogla napraviti."); return; }
+      if (window.FutsalApp && FutsalApp.shareImage) {
+        var fr = new FileReader();
+        fr.onload = function () { try { FutsalApp.shareImage(String(fr.result).split(",")[1], name); } catch (e) { showImage(blob, name); } };
+        fr.readAsDataURL(blob); return;
+      }
+      if (ui.gas) { showImage(blob, name); return; }
+      if (ui.local) {
+        var u = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000); toast("Slika je spremljena."); return;
+      }
+      if (cap.dl) {
+        cap.dl.save({ filename: name, data: blob }).then(function () { toast("Slika je spremljena."); }).catch(function (e) {
+          if (e && e.code === "declined") return;
+          showImage(blob, name);
+        });
+      } else showImage(blob, name);
+    }, "image/jpeg", 0.92);
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go, go);
+}
+function exportJpg(pub) { saveCanvas(function () { return drawJpg(pub); }, "futsal-ekipe.jpg"); }
+function exportInvite() { saveCanvas(function () { return drawInvite(inviteInfo()); }, "futsal-poziv.jpg"); }
+
+function showImage(blob, name) {
+  name = name || "futsal-ekipe.jpg";
+  var url = URL.createObjectURL(blob);
+  var ov = document.createElement("div"); ov.className = "overlay";
+  ov.innerHTML = '<img alt="Ekipe kao slika" src="' + url + '"><p>Na mobitelu dugo pritisni sliku i odaberi Spremi ili Podijeli.</p><div class="row" style="justify-content:center">' +
+    '<a class="btn primary" download="' + name + '" href="' + url + '">' + ic("download", "sm") + 'Preuzmi</a><button class="btn" type="button">' + ic("x", "sm") + "Zatvori</button></div>";
+  ov.querySelector("button").onclick = function () { ov.remove(); URL.revokeObjectURL(url); };
+  document.body.appendChild(ov);
+}
+function copyText(t) {
+  if (window.FutsalApp && FutsalApp.shareText) { try { FutsalApp.shareText(t); return; } catch (e) {} }
+  var done = function () { toast("Tekst je kopiran."); };
+  try {
+    navigator.clipboard.writeText(t).then(done, function () { fallbackCopy(t); });
+  } catch (e) { fallbackCopy(t); }
+}
+function fallbackCopy(t) {
+  var ta = document.getElementById("copybox");
+  if (ta) { ta.hidden = false; ta.value = t; ta.focus(); ta.select(); toast("Označeno. Kopiraj ručno."); }
+}
+
+/* ---------- render ---------- */
+function teamCardsHTML(pub, admin) {
+  return '<div class="teams">' + pub.teams.map(function (t, i) {
+    var rows;
+    if (admin) {
+      rows = sortedTeam(S.draft[i].ids).map(function (id) {
+        var p = byId(id); if (!p) return "";
+        return '<li class="draggable" data-drag="' + esc(id) + '" data-from="' + i + '"><span class="grip" aria-hidden="true">' + GRIP + "</span>" + avatar(p.name, "", i) + '<span class="nm">' + esc(p.name) + "</span></li>";
+      }).join("");
+    } else {
+      rows = t.players.map(function (p) { return "<li>" + avatar(p.n, "", t.color) + '<span class="nm">' + esc(p.n) + "</span></li>"; }).join("");
+    }
+    var foot = "";
+    if (admin) {
+      var avg = teamAvg(S.draft[i].ids);
+      foot = '<div class="ft"><span title="Igrači koji mogu na gol" style="display:inline-flex;align-items:center;gap:4px">' + ic("glove", "sm") + gkCount(S.draft[i].ids) + '</span><span>Jačina</span><span class="bar"><i style="width:' + ((avg - 1) / 4 * 100).toFixed(0) + '%"></i></span><b>' + avg.toFixed(2) + "</b></div>";
+    }
+    return '<section class="team c' + t.color + '"' + (admin ? ' data-team="' + i + '"' : "") + '><div class="hd">' + jersey(t.color, t.players.length) + '<div><h3>' + esc(t.name) + '</h3><div class="sub">' + t.players.length + " igrača</div></div></div><ol" + (admin ? ' class="droparea"' : "") + ">" + rows + "</ol>" + foot + "</section>";
+  }).join("") + "</div>";
+}
+function shareBlock(pub) {
+  var txt = shareText(pub);
+  return '<div class="share">' +
+    '<button class="btn primary" type="button" data-act="jpg">' + ic("download") + "Spremi kao JPG</button>" +
+    '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt) + '">' + ic("chat") + "WhatsApp</a>" +
+    '<a class="btn vb" target="_top" href="viber://forward?text=' + encodeURIComponent(txt) + '">' + ic("phone") + "Viber</a>" +
+    '<button class="btn" type="button" data-act="copy">' + ic("copy") + "Kopiraj tekst</button></div>" +
+    '<textarea id="copybox" hidden readonly aria-label="Tekst za kopiranje"></textarea>' +
+    '<p class="note">Viber se otvara samo ako je instaliran na uređaju. Ako ne radi, kopiraj tekst ili pošalji sliku.</p>';
+}
+/* how to get the app on a phone */
+function installHTML() {
+  if (window.FutsalApp) return "";
+  if (lsGet("fe_noinstall") === "1") return "";
+  var ua = navigator.userAgent || "", android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  var apk = PUB.apk || "";
+  var step = function (n, t) { return '<li><span class="stepn">' + n + "</span><span>" + t + "</span></li>"; };
+  var h = '<div class="card install">' + cardHead("phone2", "Aplikacija na mobitelu", '<button class="btn sm" type="button" data-a2="noinstall" aria-label="Sakrij">' + ic("x", "sm") + "</button>");
+  var tip = !RSVP_ON || ui.key ? "" : '<p class="note"><b>Savjet:</b> prvo otvori svoju osobnu poveznicu, pa nju dodaj na početni zaslon. Tako si uvijek prijavljen kao ti.</p>';
+  if (android || (!ios && apk)) {
+    if (apk) h += '<a class="btn primary big wide" target="_blank" rel="noopener" href="' + esc(apk) + '">' + ic("download") + "Preuzmi Android aplikaciju</a>" +
+      '<p class="note">Nakon preuzimanja otvori datoteku i dopusti instalaciju iz ovog izvora. Aplikacija se ne nalazi u Trgovini Play.</p>';
+    h += '<details' + (apk ? "" : " open") + '><summary class="note" style="cursor:pointer">' + (apk ? "Ili samo dodaj ikonu na početni zaslon" : "Dodaj ikonu na početni zaslon") + '</summary><ol class="steps">' +
+      step(1, "Otvori ovu stranicu u <b>Chromeu</b>.") + step(2, "Dodirni izbornik <b>⋮</b> gore desno.") + step(3, "Odaberi <b>Dodaj na početni zaslon</b> i potvrdi.") + "</ol></details>";
+  }
+  if (ios) h += '<p class="note">Na iPhoneu nema instalacije, ali ikonu dodaš za 10 sekundi:</p><ol class="steps">' +
+    step(1, "Otvori ovu stranicu u <b>Safariju</b>.") + step(2, "Dodirni <b>Dijeli</b> (kvadrat sa strelicom prema gore) dolje na ekranu.") + step(3, "Odaberi <b>Dodaj na početni zaslon</b>, pa <b>Dodaj</b>.") + "</ol>";
+  if (!android && !ios) h += '<p class="note">Na računalu stranicu spremi u favorite: pritisni <b>Ctrl+D</b> (na Macu <b>⌘+D</b>). Na mobitelu otvori istu poveznicu i dodaj je na početni zaslon.</p>';
+  return h + tip + "</div>";
+}
+/* registrations for the next termin, when sign-ups are open (Google version) */
+var RSVP_ON = false;
+function rsvpCount(eventId, capn) {
+  if (!RSVP_ON) return null;
+  if (!ui.gas || !eventId || !ui.rsvp || ui.rsvp.eventId !== eventId) return null;
+  var n = (ui.rsvp.list || []).filter(function (x) { return x.s === "in"; }).length;
+  var play = capn ? Math.min(n, capn) : n;
+  return { n: play, label: "prijavljeno" + (capn ? " od " + capn : ""), wait: capn && n > capn ? n - capn : 0 };
+}
+function heroHTML(info, count, sub) {
+  info = info || {};
+  var termin = info.termin, pl = info.place;
+  return '<header class="hero">' + COURT +
+    '<div class="brand"><span class="logo">' + ic("ball") + '</span><div><div class="kick">Futsal s ekipom</div></div>' +
+    (ui.local && !ui.gas ? "" : ui.owner || ui.isAdmin ? '<span class="badge" style="margin-left:auto">' + ic("lock", "sm") + (ui.isAdmin ? esc(ui.adm.myName) : "Organizator") + "</span>" + (ui.local && ui.gas ? '<button class="badge" type="button" data-act="logout" style="border:0;color:inherit;cursor:pointer">Odjava</button>' : "") :
+      ui.local && ui.gas ? '<button class="badge" type="button" data-act="login" style="margin-left:auto;border:0;color:inherit;cursor:pointer">' + ic("lock", "sm") + "Ulaz</button>" : "") + "</div>" +
+    "<h1>Futsal Ekipe</h1>" +
+    '<div class="hl"' + (info.headline ? "" : " hidden") + ">" + esc(info.headline || "") + "</div>" +
+    '<div class="meta"><div class="row" style="gap:8px;min-width:0"><span class="when">' + ic("calendar", "sm") + "<span>" + esc(termin || sub || "Termin još nije upisan") + "</span></span>" +
+    (info.price ? '<span class="when">' + ic("tag", "sm") + "<span>" + fmtPrice(info.price) + " po osobi</span></span>" : "") +
+    (pl && pl.name ? '<a class="when" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" href="' + esc(mapsUrl(pl)) + '">' + ic("pin", "sm") + "<span>" + esc(pl.name) + "</span></a>" : "") + "</div>" +
+    (count != null ? (function (c) {
+      if (typeof c !== "object") c = { n: c, label: "dolazi" };
+      return '<div class="bigcount"><b>' + c.n + "</b><span>" + c.label + (c.wait ? "<br>+" + c.wait + " čeka" : "") + "</span></div>";
+    })(count) : "") + "</div></header>";
+}
+function rsvpPublicHTML(pub) {
+  if (!RSVP_ON) return "";
+  if (!ui.gas || !pub || !pub.eventId || !pub.roster) return "";
+  var me = ui.me && !ui.me.invalid ? ui.me : null;
+  var r = ui.rsvp && ui.rsvp.eventId === pub.eventId ? ui.rsvp.list || [] : [];
+  var mine = me ? r.filter(function (x) { return x.id === me.id; })[0] : null;
+  var capn = pub.cap || 0;
+  var L = rsvpLists(r, capn, function (id) { var p = pub.roster.filter(function (x) { return x.id === id; })[0]; return p ? p.n : "?"; });
+  var h = '<div class="card">' + cardHead("check", "Dolaziš li?", '<span class="tag" style="font-size:.85rem;padding:5px 11px">' + L.play.length + (capn ? " / " + capn : "") + "</span>");
+  if (ui.me && ui.me.invalid) h += '<div class="warn err">' + ic("alert") + "<span>Ova osobna poveznica više ne vrijedi. Zatraži novu od organizatora.</span></div>";
+  else if (!me) h += '<div class="warn">' + ic("lock") + "<span>Za prijavu otvori svoju <b>osobnu poveznicu</b> koju ti je organizator poslao na WhatsApp ili Viber. Tako se svatko prijavljuje samo za sebe.</span></div>" +
+    '<div class="row"><input type="text" id="keypaste" class="grow" placeholder="ili ovdje zalijepi svoju poveznicu" aria-label="Osobna poveznica"><button class="btn primary" type="button" data-a2="usekey">' + ic("check", "sm") + "Spremi</button></div>";
+  else if (me.q) h += '<div class="warn err">' + ic("lock") + "<span>" + esc(me.n) + ", u karanteni si jer se 2 mjeseca nisi javio na termin. Administratori glasaju o tvom povratku.</span></div>";
+  else {
+    var pos = mine && mine.s === "in" ? L.ins.indexOf(mine) : -1;
+    h += '<div class="meline">' + avatar(me.n, "lg") + '<div class="grow"><div class="note">Prijavljuješ se kao</div><b style="font-size:1.1rem">' + esc(me.n) + "</b>" +
+      (mine ? '<div class="note">' + (mine.s === "in" ? "Javio si da dolaziš" : "Javio si da ne dolaziš") + "</div>" : '<div class="note">Još se nisi javio</div>') + "</div></div>" +
+      '<div class="rsvpbtns"><button class="btn big' + (mine && mine.s === "in" ? " primary" : "") + '" type="button" data-rsvp="in">' + ic("check") + 'Dolazim</button><button class="btn big' + (mine && mine.s === "out" ? " danger" : "") + '" type="button" data-rsvp="out">' + ic("x") + "Ne dolazim</button></div>" +
+      (pos >= 0 && capn && pos >= capn ? '<div class="warn">' + ic("alert") + "<span>Popunjeno je. Na listi čekanja si " + (pos - capn + 1) + ". i uskačeš čim netko odustane.</span></div>" : "");
+  }
+  h += L.html;
+  if (pub.when) h += '<div class="row"><a class="btn sm" target="_blank" rel="noopener" href="' + esc(gcalUrl(pub)) + '">' + ic("calendar", "sm") + "Dodaj u Google kalendar</a></div>";
+  return h + "</div>";
+}
+function publicHTML(pub, ownerPreview) {
+  var rs = rsvpPublicHTML(pub);
+  if (!pub || !pub.teams || !pub.teams.length) {
+    if (rs) return rs + '<div class="card empty">' + jersey(0, "?").replace('class="jersey"', 'class="jersey big"') + '<h2>Ekipe još nisu složene</h2><p class="note">Kad organizator složi ekipe, ovdje ćeš vidjeti tko s kim igra.</p></div>';
+    return '<div class="card empty">' + jersey(0, "?").replace('class="jersey"', 'class="jersey big"') + "<h2>Ekipe još nisu objavljene</h2><p class=\"note\">Kad organizator složi ekipe, ovdje ćeš vidjeti tko s kim igra i koliko vas je.</p></div>";
+  }
+  var when = pub.at ? new Date(pub.at) : null;
+  return rs + '<div class="card">' +
+    (ownerPreview ? '<div class="warn">' + ic("eye") + "<span>Ovo vide ostali: samo ekipe i broj igrača. Ocjene i bilješke vidiš samo ti.</span></div>" : "") +
+    '<div class="card-h"><div class="t"><span class="ib">' + ic("users") + "</span><div><h2>Tko s kim igra</h2>" +
+    (when ? '<p class="note">Objavljeno ' + when.toLocaleDateString("hr-HR") + " u " + when.toLocaleTimeString("hr-HR", { hour: "2-digit", minute: "2-digit" }) + "</p>" : "") +
+    "</div></div></div>" + teamCardsHTML(pub, false) + (pub.when && !rs ? '<div class="row"><a class="btn sm" target="_blank" rel="noopener" href="' + esc(gcalUrl(pub)) + '">' + ic("calendar", "sm") + "Dodaj u Google kalendar</a></div>" : "") + shareBlock(pub) + "</div>";
+}
+function tabsHTML() {
+  var t = ui.isAdmin ? [["ocjene", "Ocjene", "star"], ["clanovi", "Članovi", "lock"], ["javno", "Javno", "eye"]] :
+    [["danas", "Ekipe", "shuffle"], ["igraci", "Igrači", "users"]].concat(ui.gas ? [["clanovi", "Članovi", "lock"]] : []).concat([["povijest", "Povijest", "trophy"], ["postavke", "Postavke", "sliders"]]).concat(ui.local && !ui.gas ? [] : [["javno", "Javno", "eye"]]);
+  return '<nav class="tabs" role="tablist" style="--n:' + t.length + '">' + t.map(function (x) { return '<button role="tab" type="button" data-tab="' + x[0] + '" aria-selected="' + (ui.tab === x[0]) + '">' + ic(x[2]) + "<span>" + x[1] + "</span></button>"; }).join("") + "</nav>";
+}
+function cardHead(icon, title, right) {
+  return '<div class="card-h"><div class="t"><span class="ib">' + ic(icon) + "</span><h2>" + title + "</h2></div>" + (right || "") + "</div>";
+}
+function danasHTML() {
+  if (!S.players.length) return '<div class="card empty">' + jersey(2, "+").replace('class="jersey"', 'class="jersey big"') + '<h2>Baza igrača je prazna</h2><p class="note">Dodaj igrače i ocijeni ih, ili učitaj primjer da isprobaš kako radi.</p><div class="row" style="justify-content:center"><button class="btn primary" data-act="add" type="button">' + ic("plus") + 'Dodaj igrača</button><button class="btn" data-act="examples" type="button">Učitaj 12 primjera</button></div></div>';
+  var present = S.present.filter(byId);
+  var pl = S.place;
+  var h = backupWarn() + '<div class="card">' + cardHead("calendar", "Termin i mjesto") +
+    '<div class="row"><div class="grow"><label class="lbl" for="when">Datum i vrijeme</label><div class="field">' + ic("calendar", "sm") + '<input type="datetime-local" id="when" value="' + esc(S.when || "") + '"></div></div>' +
+    '<div><span class="lbl">Broj ekipa</span><div class="seg" role="group" aria-label="Broj ekipa">' + [2, 3, 4].map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (S.teamCount === k) + '">' + k + "</button>"; }).join("") + "</div></div></div>" +
+    '<div><span class="lbl">Mjesto</span>' + (pl && pl.name ?
+      '<div class="place">' + ic("pin") + '<div class="grow" style="min-width:0"><b>' + esc(pl.name) + '</b>' + (pl.lat != null ? '<div class="note">' + (+pl.lat).toFixed(5) + ", " + (+pl.lng).toFixed(5) + "</div>" : "") + '</div><a class="btn sm" target="_blank" rel="noopener" href="' + esc(mapsUrl(pl)) + '">' + ic("map", "sm") + 'Karta</a><button class="btn sm" type="button" data-act="map">Promijeni</button><button class="btn sm" type="button" data-act="noplace" aria-label="Ukloni mjesto">' + ic("x", "sm") + "</button></div>" :
+      '<button class="btn" type="button" data-act="map">' + ic("map") + "Odaberi mjesto na karti</button>") + "</div>" +
+    '<div class="row"><div><label class="lbl" for="capn">Broj mjesta</label><input type="number" id="capn" min="0" max="40" value="' + (S.cap || "") + '" placeholder="bez ograničenja" style="width:150px"></div>' +
+    '<div><label class="lbl" for="durn">Trajanje</label><select id="durn" style="width:auto">' + [60, 90, 120].map(function (m) { return '<option value="' + m + '"' + ((S.dur || 90) === m ? " selected" : "") + ">" + m + " min</option>"; }).join("") + "</select></div>" +
+    '<label class="row" style="gap:8px;font-weight:600;align-self:flex-end;padding-bottom:10px"><input type="checkbox" class="switch" id="repeat"' + (S.repeat ? " checked" : "") + '> Svaki tjedan</label></div>' +
+    (ui.pastWarn ? '<div class="warn">' + ic("alert") + "<span>Ovaj termin je prošao, a rezultat nije spremljen u povijest. Spremi rezultat ili prijeđi na sljedeći termin.</span></div>" : "") +
+    '<div class="row">' + (S.when ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(gcalUrl({ when: S.when, dur: S.dur, place: S.place })) + '">' + ic("calendar", "sm") + "Dodaj u Google kalendar</a>" : "") +
+    '<button class="btn sm" type="button" data-act="nextweek">' + ic("repeat", "sm") + "Sljedeći termin (+7 dana)</button></div>" +
+    '<div><label class="lbl" for="headline">Poruka u zaglavlju (samo kad treba)</label><textarea id="headline" rows="2" maxlength="140" placeholder="npr. Danas je Martinje, bit će pića i mesna plata!">' + esc(S.headline || "") + "</textarea>" +
+    '<p class="note">Prikazuje se na slikama i kod prijatelja. Obriši je kad više ne vrijedi.</p></div>' +
+    '<div class="row"><div><label class="lbl" for="price">Cijena po osobi</label><div class="eur"><input type="number" id="price" min="0" max="100" step="0.5" inputmode="decimal" value="' + (+S.price > 0 ? S.price : "") + '" placeholder="0"><span>€</span></div></div>' +
+    '<label class="row" style="gap:8px;font-weight:600;align-self:flex-end;padding-bottom:10px"><input type="checkbox" class="switch" id="showprice"' + (S.showPrice ? " checked" : "") + "> Prikaži cijenu</label></div>" +
+    '<div class="invite"><div class="card-h"><div class="t"><span class="ib">' + ic("send", "sm") + '</span><b>Poziv na termin</b></div></div>' +
+
+    '<div class="share"><button class="btn primary" type="button" data-a2="invjpg">' + ic("download") + 'Slika poziva</button>' +
+    '<a class="btn wa" target="_blank" rel="noopener" id="invwa" href="https://wa.me/?text=' + encodeURIComponent(inviteText(inviteInfo())) + '">' + ic("chat") + 'WhatsApp</a>' +
+    '<button class="btn" type="button" data-a2="invcopy">' + ic("copy") + "Kopiraj tekst</button></div>" +
+    '<p class="note">Slika ima dan, datum, sat, mjesto, broj mjesta, cijenu i poruku ako su upisani. Tekst za WhatsApp ima i poveznicu na kartu.</p></div>' +
+    (S.venues.length ? '<div><span class="lbl">Česta mjesta</span><div class="chips">' + S.venues.map(function (v) { return '<button type="button" class="chip" data-venue="' + esc(v.id) + '" aria-pressed="' + !!(pl && pl.name === v.name && pl.lat === v.lat) + '">' + ic("pin", "sm") + esc(v.name) + "</button>"; }).join("") + "</div></div>" : "") +
+    "</div>";
+  if (ui.gas && RSVP_ON) h += rsvpAdminHTML();
+  var wait = waitingIds(), playing = playingIds();
+  h += '<div class="card">' + cardHead("users", "Tko dolazi", '<div class="row"><span class="tag" style="font-size:.85rem;padding:5px 11px">' + playing.length + (S.cap ? " / " + S.cap : " / " + S.players.length) + (wait.length ? " · čeka " + wait.length : "") + '</span><button class="btn sm" type="button" data-act="all">Svi</button><button class="btn sm" type="button" data-act="none">Nitko</button></div>') +
+    '<div class="quick"><label class="lbl" for="quicknames">Upiši ili zalijepi tko dolazi</label>' +
+    '<textarea id="quicknames" rows="3" placeholder="npr. Marko, Ivan, Luka&#10;ili zalijepi popis iz WhatsAppa">' + esc(ui.quick || "") + "</textarea>" +
+    '<div class="row"><button class="btn primary" type="button" data-a2="quickset">' + ic("check", "sm") + 'Označi njih</button><button class="btn" type="button" data-a2="quickadd">' + ic("plus", "sm") + "Dodaj ovima</button></div>" +
+    quickResultHTML() + "</div>" +
+    '<span class="lbl">Ili dodirni imena</span>' +
+    (S.cap ? '<p class="note">Igra prvih ' + S.cap + " po redu kvačenja. Ostali su na listi čekanja i uskaču kad netko odustane.</p>" : "") +
+    '<div class="pgrid">' + S.players.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "hr"); }).map(function (p) {
+      var on = S.present.indexOf(p.id) >= 0, wi = wait.indexOf(p.id), qq = isQ(p.id);
+      return '<button type="button" class="pchip' + (wi >= 0 ? " waiting" : "") + (qq ? " quar" : "") + '"' + (qq ? " disabled" : ' data-pres="' + esc(p.id) + '"') + ' aria-pressed="' + on + '">' + avatar(p.name) + '<span class="nm">' + esc(p.name) + (wi >= 0 ? '<span class="wt">Čeka ' + (wi + 1) + ".</span>" : "") + (qq ? '<span class="wt">Karantena</span>' : "") + '</span><span class="ck">' + ic("check", "sm") + "</span></button>";
+    }).join("") + "</div>" +
+    '<div class="row"><button class="btn primary big" type="button" data-act="gen">' + ic("shuffle") + (S.draft ? "Složi ponovno" : "Složi ekipe") + "</button>" +
+    (playingIds().length < S.teamCount * 2 ? '<span class="note">Za ' + S.teamCount + " ekipe treba barem " + S.teamCount * 2 + " igrača.</span>" : "") + "</div></div>";
+  if (S.draft) {
+    var pub = buildPub();
+    var avgs = S.draft.map(function (t) { return teamAvg(t.ids); });
+    var diff = Math.max.apply(null, avgs) - Math.min.apply(null, avgs);
+    var verdict = diff < 0.1 ? "Odlično izjednačeno" : diff < 0.25 ? "Dobro izjednačeno" : "Malo neravnoteže, probaj ponovno";
+    h += '<div class="card">' + cardHead("scale", "Prijedlog ekipa", '<span class="tag" style="font-size:.85rem;padding:5px 11px">Nas je ' + pub.total + "</span>") +
+      '<div class="balance">' + ic("scale") + "<span>" + verdict + ' · razlika jačine <b style="font-variant-numeric:tabular-nums">' + diff.toFixed(2) + "</b></span></div>" +
+      draftWarnings().map(function (x) { return '<div class="warn' + (x.err ? " err" : "") + '">' + ic("alert") + "<span>" + esc(x.msg) + "</span></div>"; }).join("") +
+      teamCardsHTML(pub, true) +
+      '<p class="note dragtip">' + ic("pass", "sm") + 'Primi igrača i povuci ga u drugu ekipu. Jačinu vidiš samo ti.</p>' +
+      ("") +
+      '<div class="row">' + (ui.local && !ui.gas ? "" : '<button class="btn primary big" type="button" data-act="publish">' + ic("send") + "Objavi ekipe</button>") + '<button class="btn" type="button" data-act="clear">' + ic("x", "sm") + "Odbaci</button></div></div>" +
+      '<div class="card">' + cardHead("send", "Podijeli prijedlog") + shareBlock(pub) + "</div>" +
+      resultsHTML();
+  }
+  return h;
+}
+function rsvpLists(list, capn, nm) {
+  var ins = list.filter(function (x) { return x.s === "in"; }).sort(function (a, b) { return a.t - b.t; }), outs = list.filter(function (x) { return x.s === "out"; });
+  var play = capn ? ins.slice(0, capn) : ins, wl = capn ? ins.slice(capn) : [];
+  var html = '<div class="rsvp-cols"><div><span class="lbl">Dolaze · ' + play.length + (capn ? " / " + capn : "") + '</span><div class="chips">' + (play.map(function (x) { return '<span class="chip">' + esc(nm(x.id)) + "</span>"; }).join("") || '<span class="note">Još nitko.</span>') + "</div></div>" +
+    (wl.length ? '<div><span class="lbl">Na čekanju · ' + wl.length + '</span><div class="chips">' + wl.map(function (x, i) { return '<span class="chip">' + (i + 1) + ". " + esc(nm(x.id)) + "</span>"; }).join("") + "</div></div>" : "") +
+    (outs.length ? '<div><span class="lbl">Ne dolaze · ' + outs.length + '</span><div class="chips">' + outs.map(function (x) { return '<span class="chip" style="opacity:.6">' + esc(nm(x.id)) + "</span>"; }).join("") + "</div></div>" : "") + "</div>";
+  return { ins: ins, play: play, wl: wl, html: html };
+}
+function rsvpAdminHTML() {
+  var open = PUB.eventId && PUB.eventId === S.eventId;
+  var h = '<div class="card">' + cardHead("send", "Prijave preko poveznice", open ? '<button class="btn sm" type="button" data-act="rsvpref">' + ic("refresh", "sm") + "Osvježi</button>" : "");
+  if (!open) return h + '<p class="note">Otvori prijave pa pošalji prijateljima poveznicu aplikacije. Svatko odabere svoje ime i klikne Dolazim ili Ne dolazim. Kad je popunjeno, ostali idu na listu čekanja.</p><div class="row"><button class="btn primary" type="button" data-act="openrsvp">' + ic("send", "sm") + "Otvori prijave za ovaj termin</button></div></div>";
+  var r = ui.rsvp && ui.rsvp.eventId === S.eventId ? ui.rsvp.list || [] : [];
+  var L = rsvpLists(r, S.cap || 0, function (id) { var p = byId(id); return p ? p.name : "?"; });
+  return h + L.html + '<div class="row"><button class="btn primary" type="button" data-act="takersvp"' + (L.ins.length ? "" : " disabled") + ">" + ic("check", "sm") + "Prenesi prijave u Tko dolazi</button>" +
+    '<span class="note">Kad dodaš igrače ili promijeniš broj mjesta, ponovno klikni Otvori prijave ili objavi ekipe da i prijatelji vide promjenu.</span></div></div>';
+}
+function povijestHTML() {
+  if (!S.history.length) return '<div class="card empty">' + jersey(1, "1") + '<h2>Još nema odigranih termina</h2><p class="note">Nakon igre u kartici Ekipe upiši rezultat i spremi ga u povijest. Ovdje će se pojaviti tablica igrača i svi termini.</p></div>';
+  var st = standings();
+  var h = '<div class="card">' + cardHead("trophy", "Tablica igrača") + '<div class="tbl"><table><thead><tr><th>#</th><th>Igrač</th><th>U</th><th>P</th><th>N</th><th>I</th><th>GR</th><th>%</th></tr></thead><tbody>' +
+    st.map(function (r, i) {
+      var p = byId(r.id); var pct = Math.round((r.p + r.n / 2) / r.u * 100);
+      return "<tr><td>" + (i + 1) + '</td><td><span class="tp">' + avatar(p.name) + esc(p.name) + "</span></td><td>" + r.u + "</td><td>" + r.p + "</td><td>" + r.n + "</td><td>" + r.i + "</td><td>" + (r.gd > 0 ? "+" : "") + r.gd + "</td><td><b>" + pct + "</b></td></tr>";
+    }).join("") +
+    '</tbody></table></div><p class="note">U utakmice · P pobjede · N neriješeno · I izgubljeno · GR gol-razlika · % uspješnost (neriješeno vrijedi pola)</p></div>';
+  h += '<div class="card">' + cardHead("calendar", "Odigrani termini") + S.history.slice().reverse().map(function (g) {
+    return '<div class="game"><div class="card-h"><div><b>' + esc(fmtWhen(g.when) || new Date(g.at).toLocaleDateString("hr-HR")) + "</b>" + (g.place ? '<div class="note">' + esc(g.place) + "</div>" : "") + "</div>" +
+      (ui.delGame === g.id ? '<span class="row"><button class="btn sm danger" type="button" data-delgame="' + g.id + '">Da, obriši</button><button class="btn sm" type="button" data-act="nodelgame">Ne</button></span>' : '<button class="btn sm" type="button" data-askdel="' + g.id + '" aria-label="Obriši termin">' + ic("trash", "sm") + "</button>") + "</div>" +
+      '<div class="mlist">' + g.matches.map(function (m) { return '<div class="match"><span class="mt c' + g.teams[m.a].color + '">' + esc(g.teams[m.a].name) + "</span><b>" + m.ga + " : " + m.gb + '</b><span class="mt c' + g.teams[m.b].color + '">' + esc(g.teams[m.b].name) + "</span></div>"; }).join("") + "</div>" +
+      '<div class="note">' + g.teams.map(function (t) { return "<b>" + esc(t.name) + ":</b> " + t.ids.map(function (id) { var p = byId(id); return esc(p ? p.name : "bivši igrač"); }).join(", "); }).join("<br>") + "</div></div>";
+  }).join("") + "</div>";
+  return h;
+}
+
+function editorHTML(p) {
+  var others = S.players.filter(function (o) { return o.id !== p.id; }).sort(function (a, b) { return a.name.localeCompare(b.name, "hr"); });
+  return '<div class="editor" id="editor"><div class="ed-top">' + avatar(p.name, "lg") + '<div class="grow"><label class="lbl" for="pname">Ime ili nadimak</label><input type="text" id="pname" value="' + esc(p.name) + '"></div>' + ring(scoreOf(p), "lg") + "</div>" +
+    (S.autoAdj && p.adj ? '<div class="balance">' + ic("trophy") + "<span>Korekcija iz rezultata: <b>" + (p.adj > 0 ? "+" : "") + p.adj.toFixed(2) + "</b> (već uračunata u jačinu)</span></div>" : "") +
+    '<div><span class="lbl">Ocjene · 1 slabo, 5 odlično</span><div class="rate">' +
+    S.attrs.filter(function (a) { return a.type === "rate"; }).map(function (a) {
+      var v = (p.r && p.r[a.id]) || 0;
+      var isGkq = a.id === "gkq";
+      var oth = othersFor(p.id, a.id), othTxt = oth.length ? '<span class="note" style="display:block;font-size:.75rem;font-weight:600;color:var(--accent)">Ostali: ' + (oth.reduce(function (s2, x) { return s2 + x; }, 0) / oth.length).toFixed(1).replace(".", ",") + " (" + oth.length + ")</span>" : "";
+      var hint = a.on ? "" : isGkq ? "Pomaže ravnomjerno rasporediti golmane, ne ulazi u jačinu" : "Isključeno u postavkama, ne ulazi u jačinu";
+      return '<div class="rrow' + (a.on || isGkq ? "" : " off") + '"><span class="ra"><span class="ib">' + ic(attrIcon(a), "sm") + '</span><span style="min-width:0">' + esc(a.name) + othTxt + (hint ? '<span class="note" style="display:block;font-size:.75rem;font-weight:500">' + hint + "</span>" : "") + '</span></span><div class="dots" role="group" aria-label="' + esc(a.name) + '">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="' + (n <= v ? "on" : "") + '" data-rate="' + a.id + '" data-v="' + n + '" aria-pressed="' + (v === n) + '">' + n + "</button>"; }).join("") + "</div></div>";
+    }).join("") + "</div></div>" +
+    '<div><span class="lbl">Oznake</span><div class="chips">' + S.attrs.filter(function (a) { return a.type === "flag"; }).map(function (a) {
+      return '<button type="button" class="chip' + (a.bad ? " no" : "") + '" data-flag="' + a.id + '" aria-pressed="' + !!(p.f && p.f[a.id]) + '">' + ic(attrIcon(a), "sm") + esc(a.name) + "</button>";
+    }).join("") + "</div></div>" +
+    '<div><span class="lbl">Ne može igrati u istoj ekipi s</span><div class="chips">' + (others.length ? others.map(function (o) {
+      return '<button type="button" class="chip no" data-conf="' + esc(o.id) + '" aria-pressed="' + hasConflict(p.id, o.id) + '">' + esc(o.name) + "</button>";
+    }).join("") : '<span class="note">Dodaj još igrača.</span>') + "</div></div>" +
+    '<div><label class="lbl" for="pnote">Bilješka · samo za tebe</label><textarea id="pnote" placeholder="npr. Dolazi samo srijedom">' + esc(p.note || "") + "</textarea></div>" +
+    '<div class="row" style="justify-content:space-between"><button class="btn primary" type="button" data-act="close">' + ic("check") + 'Gotovo</button><button class="btn danger" type="button" data-act="del">' + ic("trash", "sm") + "Obriši igrača</button></div></div>";
+}
+function igraciHTML() {
+  var q = ui.q.toLowerCase();
+  var list = S.players.filter(function (p) { return !q || p.name.toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return a.name.localeCompare(b.name, "hr"); });
+  var h = '<div class="card">' + cardHead("users", "Baza igrača", '<span class="tag" style="font-size:.85rem;padding:5px 11px">' + S.players.length + " igrača</span>") +
+    '<div class="row"><div class="grow field">' + ic("search", "sm") + '<input type="text" id="q" aria-label="Traži igrača" placeholder="Traži igrača" value="' + esc(ui.q) + '"></div>' +
+    '<button class="btn primary" type="button" data-act="add">' + ic("plus") + "Dodaj</button></div>";
+  if (ui.edit && byId(ui.edit)) h += editorHTML(byId(ui.edit));
+  else h = suggestionsHTML() + h;
+  if (!S.players.length) h += '<div class="empty"><p class="note">Još nema igrača. Dodaj prvog ili učitaj primjer.</p><button class="btn" type="button" data-act="examples">Učitaj 12 primjera</button></div>';
+  h += '<div class="plist">' + list.filter(function (p) { return p.id !== ui.edit; }).map(function (p) {
+    var tags = flagAttrs().filter(function (a) { return p.f && p.f[a.id]; }).map(function (a) { return '<span class="tag' + (a.bad ? " bad" : a.id === "wantsGoal" ? " dark" : "") + '">' + ic(attrIcon(a)) + esc(a.id === "wantsGoal" ? "Golman" : a.name.split(",")[0].split(" (")[0]) + "</span>"; }).join("");
+    var nc = S.conflicts.filter(function (c) { return c.split("|").indexOf(p.id) >= 0; }).length;
+    if (nc) tags += '<span class="tag bad">' + ic("x") + "Ne s " + nc + "</span>";
+    if (isQ(p.id)) tags = '<span class="tag bad">' + ic("lock") + "Karantena</span>" + tags;
+    return '<div class="prow" role="button" tabindex="0" data-edit="' + esc(p.id) + '">' + avatar(p.name) + '<div class="info"><span class="nm">' + esc(p.name) + "</span>" + (tags ? '<span class="tags">' + tags + "</span>" : "") + "</div>" + ring(scoreOf(p)) + "</div>";
+  }).join("") + "</div>";
+  h += '<p class="note">' + ic("lock", "sm") + " Ocjene, oznake i bilješke vidiš samo ti.</p></div>";
+  return h;
+}
+function postavkeHTML() {
+  var h = (ui.gas ? '<div class="card">' + cardHead("phone2", "Android aplikacija") + '<p class="note">Kad GitHub napravi aplikaciju, ovdje zalijepi poveznicu na APK datoteku. Prijatelji s Androidom vidjet će gumb za preuzimanje nakon sljedeće objave termina ili ekipa.</p><input type="text" id="apkurl" placeholder="https://github.com/…/releases/latest/download/futsal-ekipe.apk" value="' + esc(S.apk || "") + '"></div>' : "") +
+    '<div class="card">' + cardHead("trophy", "Rezultati") + '<label class="row" style="gap:10px;font-weight:600"><input type="checkbox" class="switch" id="autoadj"' + (S.autoAdj ? " checked" : "") + "> Automatski popravljaj jačinu igrača prema rezultatima</label>" +
+    '<p class="note">Tko često pobjeđuje protiv jačih, dobije malo veću jačinu, i obrnuto. Najviše ±0,75 od tvoje ocjene.</p></div>';
+  h += '<div class="card">' + cardHead("sliders", "Što se gleda kod igrača") + '<p class="note">Uključi ono što ti je bitno. Težina govori koliko stavka utječe na jačinu igrača i ravnotežu ekipa. Oznake se ravnomjerno dijele po ekipama.</p><div>' +
+    S.attrs.map(function (a) {
+      return '<div class="attr"><input type="checkbox" class="switch" id="on_' + a.id + '" data-on="' + a.id + '"' + (a.on ? " checked" : "") + ' aria-label="Uključi ' + esc(a.name) + '"><span class="ib' + (a.bad ? " bad" : "") + '">' + ic(attrIcon(a), "sm") + '</span><label for="on_' + a.id + '">' + esc(a.name) + '<div class="kind">' + (a.type === "rate" ? "Ocjena 1 do 5" : a.id === "wantsGoal" ? "Oznaka · dijeli golmane po ekipama" : a.bad ? "Loša oznaka" : "Oznaka") + "</div></label>" +
+        '<select aria-label="Težina" data-w="' + a.id + '">' + [1, 2, 3].map(function (w) { return '<option value="' + w + '"' + (a.w === w ? " selected" : "") + ">×" + w + "</option>"; }).join("") + "</select>" +
+        (a.custom ? '<button class="btn sm danger del" type="button" data-delattr="' + a.id + '">' + ic("trash", "sm") + "</button>" : "<span></span>") + "</div>";
+    }).join("") + "</div>" +
+    '<div class="row"><div class="grow"><label class="lbl" for="newattr">Nova stavka</label><input type="text" id="newattr" placeholder="npr. Dobar u presingu"></div><select id="newtype" aria-label="Vrsta" style="width:auto;align-self:flex-end"><option value="rate">Ocjena 1–5</option><option value="flag">Oznaka</option><option value="bad">Loša oznaka</option></select><button class="btn" type="button" data-act="addattr" style="align-self:flex-end">' + ic("plus") + "Dodaj</button></div></div>";
+  h += '<div class="card">' + cardHead("tag", "Imena ekipa") + '<div class="row">' + DEFAULT_TEAMS.map(function (_, i) { return '<div class="grow" style="flex-basis:150px;display:flex;gap:10px;align-items:flex-end">' + jersey(i) + '<div style="flex:1;min-width:0"><label class="lbl" for="tn' + i + '">Ekipa ' + (i + 1) + '</label><input type="text" id="tn' + i + '" data-tn="' + i + '" value="' + esc(teamName(i)) + '"></div></div>'; }).join("") + "</div></div>";
+  h += backupWarn() + '<div class="card">' + cardHead("download", "Sigurnosna kopija i prijenos") +
+    '<p class="note">' + (window.FutsalApp ? "Podaci su spremljeni samo u ovom mobitelu. Povremeno klikni Izvezi i spremi datoteku na Google Disk ili pošalji sebi, da ih ne izgubiš ako promijeniš mobitel." : "Izvezi igrače, ocjene i postavke u datoteku pa ih uvezi u drugu verziju (aplikacija na mobitelu, preglednik ili claude.ai).") + "</p>" +
+    '<div class="row"><button class="btn primary" type="button" data-act="export">' + ic("download", "sm") + 'Izvezi podatke</button>' +
+    '<label class="btn" for="importfile" style="cursor:pointer">' + ic("plus", "sm") + 'Uvezi iz datoteke</label><input type="file" id="importfile" accept=".json,application/json,text/plain" hidden></div>' +
+    '<details><summary class="note" style="cursor:pointer">Ili zalijepi podatke kao tekst</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><textarea id="importtext" placeholder="Zalijepi ovdje tekst koji počinje s {"></textarea><button class="btn" type="button" data-act="importtext" style="align-self:flex-start">Uvezi zalijepljeno</button></div></details>' +
+    (ui.imp ? '<div class="warn">' + ic("alert") + '<span>Uvoz će zamijeniti trenutnu bazu (' + S.players.length + ' igrača) s uvezenom (' + ui.imp.players.length + ' igrača). <button class="btn sm primary" type="button" data-act="impyes">Da, uvezi</button> <button class="btn sm" type="button" data-act="impno">Odustani</button></span></div>' : "") +
+    "</div>";
+  h += '<div class="card">' + cardHead("users", "Baza") + '<div class="row"><button class="btn" type="button" data-act="examples">Učitaj 12 primjera</button><button class="btn danger" type="button" data-act="wipe">' + ic("trash", "sm") + 'Obriši sve igrače</button></div><div id="wipeask" hidden class="warn err">' + ic("alert") + '<span>Sigurno obrisati sve igrače i ocjene? <button class="btn sm danger" type="button" data-act="wipeyes">Da, obriši</button> <button class="btn sm" type="button" data-act="wipeno">Odustani</button></span></div></div>';
+  return h;
+}
+function loginHTML() {
+  var hasPin = ui.gas ? ui.gasHasPin : !!lsGet(PIN_KEY);
+  return '<div class="card">' + cardHead("lock", "Ulaz za administratore") +
+    '<p class="note">' + (hasPin ? "Upiši svoj PIN. Vrijedi i za glavnog administratora i za ostale administratore." : "Prvi ulaz na ovom uređaju. Postavi PIN od barem 4 znamenke da samo ti možeš ući u ocjene igrača.") + "</p>" +
+    (ui.pinErr ? '<div class="warn err">' + ic("alert") + "<span>" + esc(ui.pinErr) + "</span></div>" : "") +
+    '<div class="row"><div class="grow field">' + ic("lock", "sm") + '<input type="password" id="pin" inputmode="numeric" autocomplete="off" aria-label="PIN" placeholder="' + (hasPin ? "PIN" : "Novi PIN") + '"></div>' +
+    '<button class="btn primary" type="button" data-act="pinok">' + ic("check") + (hasPin ? "Uđi" : "Postavi i uđi") + '</button><button class="btn" type="button" data-act="pinno">Odustani</button></div>' +
+    '<p class="note">' + (ui.gas ? "Igrači i ocjene spremaju se u tvoj Google Disk i nitko ih ne vidi bez PIN-a." : "Podaci se spremaju samo u ovaj preglednik na ovom uređaju.") + "</p></div>";
+}
+function enterLocal() {
+  ui.owner = true; ui.login = false; ui.pinErr = ""; ui.loading = false;
+  var raw = lsGet(LS_KEY);
+  if (raw) { try { S = normalize(JSON.parse(raw)); } catch (e) {} }
+  onLoaded();
+  try { sessionStorage.setItem("fe_local_in", "1"); } catch (e) {}
+  render();
+}
+function gasLogin(v, isNew) {
+  ui.pinErr = "";
+  return gas(isNew ? "setPinAndLogin" : "login", v).then(function (r) {
+    if (!r || r.error) { ui.pinErr = (r && r.error) || "Pogrešan PIN."; try { sessionStorage.removeItem("fe_pin"); } catch (e) {} ui.owner = false; render(); return; }
+    ui.pin = v; ui.gasHasPin = true; ui.login = false; ui.loading = false; ui.adm = r.adm || null;
+    if (r.role === "admin") {
+      ui.isAdmin = true; ui.owner = false; ui.tab = "ocjene";
+      try { sessionStorage.setItem("fe_pin", v); } catch (e) {}
+      render(); return;
+    }
+    ui.owner = true;
+    S = normalize(r.state ? JSON.parse(r.state) : null);
+    importAccepted();
+    try { sessionStorage.setItem("fe_pin", v); } catch (e) {}
+    onLoaded(); render();
+  }, function () { ui.pinErr = "Veza s Google Diskom nije uspjela. Pokušaj ponovno."; render(); });
+}
+function tryPin() {
+  var v = (document.getElementById("pin").value || "").trim();
+  if (ui.gas) {
+    if (!ui.gasHasPin && v.length < 4) { ui.pinErr = "PIN mora imati barem 4 znaka."; render(); return; }
+    gasLogin(v, !ui.gasHasPin); return;
+  }
+  var stored = lsGet(PIN_KEY);
+  if (!stored) {
+    if (v.length < 4) { ui.pinErr = "PIN mora imati barem 4 znaka."; render(); return; }
+    if (!lsSet(PIN_KEY, pinHash(v))) { ui.pinErr = "Preglednik ne dopušta spremanje. Otvori datoteku u Chromeu ili Edgeu."; render(); return; }
+    enterLocal(); toast("PIN je postavljen."); return;
+  }
+  if (pinHash(v) === stored) enterLocal(); else { ui.pinErr = "Pogrešan PIN. Pokušaj ponovno."; render(); }
+}
+var rendering = false, renderAgain = false;
+function render() {
+  if (rendering) { renderAgain = true; return; }
+  rendering = true;
+  try { renderNow(); } finally { rendering = false; }
+  if (renderAgain) { renderAgain = false; setTimeout(render, 0); }
+}
+function renderNow() {
+  var foc = document.activeElement && document.activeElement.id, selS, selE;
+  if (foc && document.activeElement.selectionStart != null) { selS = document.activeElement.selectionStart; selE = document.activeElement.selectionEnd; }
+  var h = '<div class="wrap">';
+  if (ui.owner) {
+    var cnt = ui.tab === "javno" ? (PUB.teams && PUB.teams.length ? PUB.total : null) : (S.draft ? S.draft.reduce(function (a, t) { return a + t.ids.length; }, 0) : playingIds().length);
+    var rc = PUB.eventId === S.eventId ? rsvpCount(S.eventId, S.cap) : null;
+    h += heroHTML(ui.tab === "javno" ? PUB : { termin: terminLabel(), place: S.place, headline: (S.headline || "").trim(), price: priceNow() }, ui.loading ? null : rc || cnt);
+    h += tabsHTML();
+    if (ui.dbErr) h += '<div class="warn err">' + ic("alert") + "<span>" + esc(ui.dbErr) + "</span></div>";
+    if (ui.loading) h += '<div class="card empty"><p class="note">Učitavam tvoju bazu igrača…</p></div>';
+    else if (ui.tab === "igraci") h += igraciHTML();
+    else if (ui.tab === "postavke") h += postavkeHTML();
+    else if (ui.tab === "povijest") h += povijestHTML();
+    else if (ui.tab === "clanovi") h += clanoviHTML();
+    else if (ui.tab === "javno") h += publicHTML(PUB, true);
+    else h += danasHTML();
+  } else if (ui.isAdmin) {
+    h += heroHTML(PUB, rsvpCount(PUB.eventId, PUB.cap) || (PUB.teams && PUB.teams.length ? PUB.total : null));
+    h += tabsHTML();
+    if (ui.tab === "clanovi") h += clanoviHTML();
+    else if (ui.tab === "javno") h += publicHTML(PUB, false);
+    else h += adminRateHTML();
+  } else {
+    var has = PUB.teams && PUB.teams.length;
+    h += heroHTML(PUB, rsvpCount(PUB.eventId, PUB.cap) || (has ? PUB.total : null), has ? "" : "Čekamo raspored");
+    if (ui.dbErr && !ui.owner) h += '<div class="warn err">' + ic("alert") + "<span>" + esc(ui.dbErr) + "</span></div>";
+    if (ui.login) h += loginHTML();
+    h += publicHTML(PUB, false);
+  }
+  if (!ui.owner) h += installHTML();
+  h += "</div>";
+  app.innerHTML = h;
+  if (foc) { var el = document.getElementById(foc); if (el) { el.focus(); try { if (selS != null) el.setSelectionRange(selS, selE); } catch (e) {} } }
+}
+
+/* ---------- actions ---------- */
+function examples() {
+  var names = ["Marko", "Ivan", "Luka", "Petar", "Josip", "Ante", "Mario", "Tomislav", "Dario", "Kristijan", "Filip", "Matej"];
+  var ex = names.map(function (n, i) {
+    var r = {}; ["run", "def", "read", "tech", "shot", "pass", "gkq"].forEach(function (k) { r[k] = 1 + Math.floor(Math.random() * 5); });
+    var f = {};
+    if (i === 2 || i === 5 || i === 7 || i === 10) f.wantsGoal = true;
+    if (i === 4) f.nervous = true;
+    if (i === 9) f.selfish = true;
+    if (i === 1) f.leader = true;
+    if (i === 11) f.easy = true;
+    return { id: uid(), name: n + " (primjer)", r: r, f: f, note: "" };
+  });
+  S.players = S.players.concat(ex);
+  S.conflicts.push(key2(ex[4].id, ex[9].id));
+  S.present = S.present.concat(ex.slice(0, 10).map(function (p) { return p.id; }));
+  save(); render(); toast("Dodano 12 primjera igrača.");
+}
+app.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-delm],[data-askdel],[data-delgame],[data-rsvp],[data-venue],[data-tab],[data-act],[data-k],[data-pres],[data-edit],[data-rate],[data-flag],[data-conf],[data-delattr]");
+  if (!b) return;
+  var d = b.dataset;
+  if (d.tab && ui.local && !ui.gas) { if (location.hash.slice(1) !== d.tab) location.hash = d.tab; else { ui.edit = null; render(); } return; }
+  if (d.tab) {
+    ui.tab = d.tab; ui.edit = null; ui.q = ""; render(); window.scrollTo(0, 0);
+    if (ui.gas && ui.pin && (ui.owner || ui.isAdmin) && /clanovi|igraci|ocjene/.test(d.tab)) gas("getAdminData", ui.pin).then(setAdm, function () {});
+    return;
+  }
+  if (d.k) { S.teamCount = +d.k; save(); render(); return; }
+  if (d.pres) { var i = S.present.indexOf(d.pres); if (i >= 0) S.present.splice(i, 1); else S.present.push(d.pres); save(); render(); return; }
+  if (d.edit) { ui.edit = d.edit; render(); var ed = document.getElementById("editor"); if (ed) ed.scrollIntoView({ block: "nearest" }); return; }
+  var p = ui.edit && byId(ui.edit);
+  if (d.rate && p) { p.r = p.r || {}; p.r[d.rate] = +d.v; save(); render(); return; }
+  if (d.flag && p) { p.f = p.f || {}; p.f[d.flag] = !p.f[d.flag]; save(); render(); return; }
+  if (d.conf && p) { var k2 = key2(p.id, d.conf), j = S.conflicts.indexOf(k2); if (j >= 0) S.conflicts.splice(j, 1); else S.conflicts.push(k2); save(); render(); return; }
+  if (d.delm != null) { S.matches.splice(+d.delm, 1); save(); render(); return; }
+  if (d.askdel) { ui.delGame = d.askdel; render(); return; }
+  if (d.delgame) { S.history = S.history.filter(function (g) { return g.id !== d.delgame; }); ui.delGame = null; recomputeAdj(); save(); render(); toast("Termin je obrisan iz povijesti."); return; }
+  if (d.rsvp) { doRsvp(d.rsvp); return; }
+  if (d.venue) { var v = S.venues.filter(function (x) { return x.id === d.venue; })[0]; if (v) { S.place = { name: v.name, lat: v.lat, lng: v.lng }; save(); render(); } return; }
+  if (d.delattr) { S.attrs = S.attrs.filter(function (a) { return a.id !== d.delattr; }); save(); render(); return; }
+  switch (d.act) {
+    case "all": S.present = S.players.filter(function (x) { return !isQ(x.id); }).map(function (x) { return x.id; }); save(); render(); break;
+    case "none": S.present = []; save(); render(); break;
+    case "gen":
+      var ids = playingIds();
+      var t = makeTeams(ids, S.teamCount);
+      if (!t) { toast("Premalo igrača za " + S.teamCount + " ekipe."); return; }
+      S.draft = t; save(); render(); break;
+    case "clear": S.draft = null; save(); render(); break;
+    case "publish": publishTeams(); break;
+    case "login": ui.login = true; ui.pinErr = ""; render(); var pi = document.getElementById("pin"); if (pi) pi.focus(); break;
+    case "pinok": tryPin(); break;
+    case "pinno": ui.login = false; ui.pinErr = ""; render(); break;
+    case "logout": if (ui.owner) flush(); ui.pin = null; ui.isAdmin = false; ui.adm = null; ui.keys = null; try { sessionStorage.removeItem("fe_pin"); } catch (e) {} ui.owner = false; ui.tab = "danas"; ui.edit = null; S = blankState(); try { sessionStorage.removeItem("fe_local_in"); } catch (e) {} render(); break;
+    case "jpg": exportJpg(ui.owner && ui.tab === "danas" && S.draft ? buildPub() : PUB); break;
+    case "copy": copyText(shareText(ui.owner && ui.tab === "danas" && S.draft ? buildPub() : PUB)); break;
+    case "add":
+      var np = { id: uid(), name: "Novi igrač", r: {}, f: {}, note: "" };
+      S.players.push(np); S.present.push(np.id); ui.tab = "igraci"; ui.edit = np.id; ui.q = ""; save(); render();
+      var inp = document.getElementById("pname"); if (inp) { inp.focus(); inp.select(); }
+      break;
+    case "close": ui.edit = null; render(); break;
+    case "del":
+      if (!p) return;
+      S.players = S.players.filter(function (x) { return x.id !== p.id; });
+      S.present = S.present.filter(function (x) { return x !== p.id; });
+      S.conflicts = S.conflicts.filter(function (c) { return c.split("|").indexOf(p.id) < 0; });
+      if (S.draft) S.draft.forEach(function (tm) { tm.ids = tm.ids.filter(function (x) { return x !== p.id; }); });
+      ui.edit = null; save(); render(); toast("Igrač je obrisan."); break;
+    case "examples": examples(); break;
+    case "addattr":
+      var nm = (document.getElementById("newattr").value || "").trim(), ty = document.getElementById("newtype").value;
+      if (!nm) { toast("Upiši naziv stavke."); return; }
+      S.attrs.push({ id: "c" + Math.random().toString(36).slice(2, 8), name: nm, type: ty === "rate" ? "rate" : "flag", bad: ty === "bad", on: true, w: 1, custom: true });
+      save(); render(); break;
+    case "wipe": document.getElementById("wipeask").hidden = false; break;
+    case "wipeno": document.getElementById("wipeask").hidden = true; break;
+    case "export": exportData(); break;
+    case "map": openMap(); break;
+    case "nextweek": nextWeek(); ui.pastWarn = false; save(); render(); toast("Novi termin: " + fmtWhen(S.when)); break;
+    case "addmatch":
+      var sbx = sbState();
+      S.matches.push({ a: sbx.a, b: sbx.b, ga: sbx.ga, gb: sbx.gb });
+      ui.newMatch = S.matches.length - 1;
+      toast("Dodano: " + teamName(sbx.a) + " " + sbx.ga + " : " + sbx.gb + " " + teamName(sbx.b));
+      sbx.ga = 0; sbx.gb = 0; save(); render();
+      setTimeout(function () { ui.newMatch = null; }, 1200);
+      break;
+    case "savegame":
+      S.history.push({ id: uid(), at: new Date().toISOString(), when: S.when || "", place: S.place ? S.place.name : "", teams: S.draft.map(function (t, i) { return { name: teamName(i), color: i, ids: t.ids.slice() }; }), matches: S.matches.slice() });
+      S.matches = []; ui.pastWarn = false; recomputeAdj(); save(); render(); toast("Rezultat je spremljen u povijest."); break;
+    case "nodelgame": ui.delGame = null; render(); break;
+    case "openrsvp": publishTeams(true); break;
+    case "rsvpref": gas("getRsvp").then(function (r) { ui.rsvp = r; render(); toast("Prijave su osvježene."); }, function () { toast("Osvježavanje nije uspjelo."); }); break;
+    case "takersvp":
+      var rl = (ui.rsvp && ui.rsvp.list || []).filter(function (x) { return x.s === "in" && byId(x.id); }).sort(function (a, b) { return a.t - b.t; });
+      S.present = rl.map(function (x) { return x.id; }); save(); render(); toast("Preneseno " + rl.length + " prijava."); break;
+    case "notme": try { localStorage.removeItem("fe_me"); } catch (er) {} render(); break;
+
+    case "noplace": S.place = null; save(); render(); break;
+    case "importtext": prepareImport(document.getElementById("importtext").value); break;
+    case "impyes": var keepDraft = null; S = normalize(ui.imp); S.draft = keepDraft; ui.imp = null; save(); flush(); render(); toast("Uvezeno " + S.players.length + " igrača."); break;
+    case "impno": ui.imp = null; render(); break;
+    case "wipeyes": S.players = []; S.present = []; S.conflicts = []; S.draft = null; save(); render(); toast("Baza je obrisana."); break;
+  }
+});
+app.addEventListener("keydown", function (e) {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-edit]")) { e.preventDefault(); e.target.click(); }
+  if (e.key === "Enter" && e.target.id === "pin") { e.preventDefault(); tryPin(); }
+});
+app.addEventListener("input", function (e) {
+  var t = e.target;
+  if (t.id === "when") { S.when = t.value; save(); var wh = document.querySelector(".hero .when span"); if (wh) wh.textContent = terminLabel() || "Termin još nije upisan"; return; }
+  if (t.id === "quicknames") { ui.quick = t.value; return; }
+  if (t.id === "headline") { S.headline = t.value; save(); var hb = document.querySelector(".hero .hl"); if (hb) { hb.textContent = t.value; hb.hidden = !t.value.trim(); } var iw = document.getElementById("invwa"); if (iw) iw.href = "https://wa.me/?text=" + encodeURIComponent(inviteText(inviteInfo())); return; }
+  if (t.id === "termin") { S.termin = t.value; save(); var w = document.querySelector(".hero .when span"); if (w) w.textContent = t.value || "Termin još nije upisan"; return; }
+  if (t.id === "q") { ui.q = t.value; render(); return; }
+  if (t.id === "pname") { var p = byId(ui.edit); if (p) { p.name = t.value; save(); } return; }
+  if (t.id === "pnote") { var p2 = byId(ui.edit); if (p2) { p2.note = t.value; save(); } return; }
+  if (t.dataset.tn != null) { S.teamNames[+t.dataset.tn] = t.value; save(); return; }
+});
+function prepareImport(txt) {
+  var d = null;
+  try { d = JSON.parse(String(txt || "").trim()); } catch (e) {}
+  if (d && typeof d === "string") { try { d = JSON.parse(d); } catch (e) { d = null; } }
+  if (!d || !Array.isArray(d.players)) { toast("To nisu podaci Futsal Ekipa. Provjeri datoteku ili tekst."); return; }
+  ui.imp = d; render();
+}
+function backupDue() { return ui.local && !ui.gas && S.players.length > 0 && (!S.lastBackup || Date.now() - S.lastBackup > 30 * 864e5); }
+function backupWarn() {
+  if (!backupDue()) return "";
+  return '<div class="warn">' + ic("alert") + '<span>' + (S.lastBackup ? "Zadnja sigurnosna kopija je starija od mjesec dana." : "Još nemaš sigurnosnu kopiju podataka.") +
+    ' Podaci su samo na ovom mobitelu. <button class="btn sm primary" type="button" data-act="export">' + ic("download", "sm") + "Napravi kopiju</button></span></div>";
+}
+function exportData() {
+  S.lastBackup = Date.now(); save(); setTimeout(render, 0);
+  var json = JSON.stringify(S, null, 1);
+  var name = "futsal-podaci-" + new Date().toISOString().slice(0, 10) + ".json";
+  if (window.FutsalApp && FutsalApp.saveFile) { try { FutsalApp.saveFile(json, name); return; } catch (e) {} }
+  if (cap.dl && !ui.local) {
+    cap.dl.save({ filename: name, data: json }).then(function () { toast("Podaci su izvezeni."); }).catch(function (e) { if (!e || e.code !== "declined") showText(json); });
+    return;
+  }
+  try {
+    var u = URL.createObjectURL(new Blob([json], { type: "application/json" })), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    toast("Podaci su izvezeni u datoteku " + name + ".");
+  } catch (e) { showText(json); }
+  if (ui.gas) showText(json);
+}
+function showText(json) {
+  var ov = document.createElement("div"); ov.className = "overlay";
+  ov.innerHTML = '<p>Ako se datoteka nije preuzela, kopiraj ovaj tekst i zalijepi ga kod uvoza.</p><textarea readonly style="max-width:640px;height:50vh"></textarea><div class="row"><button class="btn primary" type="button">Kopiraj</button><button class="btn" type="button">Zatvori</button></div>';
+  var ta = ov.querySelector("textarea"); ta.value = json;
+  var bs = ov.querySelectorAll("button");
+  bs[0].onclick = function () { ta.select(); try { navigator.clipboard.writeText(json).then(function () { toast("Kopirano."); }, function () {}); } catch (e) {} };
+  bs[1].onclick = function () { ov.remove(); };
+  document.body.appendChild(ov);
+}
+app.addEventListener("change", function (e) {
+  var t = e.target, d = t.dataset;
+  if (t.id === "apkurl") { var v = t.value.trim(); S.apk = /^https:\/\//.test(v) ? v : ""; save(); toast(S.apk ? "Spremljeno. Objavi termin ili ekipe da prijatelji vide gumb." : "Poveznica mora počinjati s https://"); return; }
+  if (t.id === "price") { S.price = Math.max(0, Math.min(100, Math.round((+String(t.value).replace(",", ".") || 0) * 100) / 100)); save(); render(); return; }
+  if (t.id === "showprice") { S.showPrice = t.checked; save(); render(); if (t.checked && !(+S.price > 0)) toast("Upiši i cijenu."); return; }
+  if (t.id === "capn") { S.cap = Math.max(0, Math.min(40, +t.value || 0)); save(); render(); return; }
+  if (t.id === "durn") { S.dur = +t.value; save(); render(); return; }
+  if (t.id === "repeat") { S.repeat = t.checked; save(); render(); return; }
+  if (t.id === "autoadj") { S.autoAdj = t.checked; save(); render(); return; }
+  if (t.id === "mepick") { if (t.value) { lsSet("fe_me", t.value); render(); } return; }
+  if (t.id === "when") { render(); return; }
+  if (t.id === "importfile" && t.files && t.files[0]) { var fr = new FileReader(); fr.onload = function () { prepareImport(fr.result); }; fr.readAsText(t.files[0]); t.value = ""; return; }
+  if (d.on) { S.attrs.forEach(function (a) { if (a.id === d.on) a.on = t.checked; }); save(); render(); return; }
+  if (d.w) { S.attrs.forEach(function (a) { if (a.id === d.w) a.w = +t.value; }); save(); render(); return; }
+  if (d.move && S.draft) {
+    var from = +d.from, to = +t.value;
+    S.draft[from].ids = S.draft[from].ids.filter(function (x) { return x !== d.move; });
+    S.draft[to].ids.push(d.move); save(); render(); return;
+  }
+  if (t.id === "pname") { var p = byId(ui.edit); if (p && !p.name.trim()) { p.name = "Bez imena"; save(); } render(); }
+});
+
+/* ---------- rsvp ---------- */
+function doRsvp(st) {
+  if (!ui.key || !PUB.eventId) return;
+  gas("rsvp", PUB.eventId, ui.key, st).then(function (r) {
+    if (r && r.error) { toast(r.error); return; }
+    ui.rsvp = r; render(); toast(st === "in" ? "Super, vidimo se!" : "Javljeno da ne dolaziš.");
+  }, function (e) { toast(errMsg(e)); });
+}
+
+/* ---------- busy indicator: every server call shows a bar and a pill ---------- */
+var busyN = 0;
+function busy(on) {
+  busyN = Math.max(0, busyN + (on ? 1 : -1));
+  document.body.classList.toggle("busy", busyN > 0);
+  var pill = document.getElementById("busypill");
+  if (!pill) { pill = document.createElement("div"); pill.id = "busypill"; pill.className = "busypill"; pill.innerHTML = '<span class="spin"></span><span>Spremam…</span>'; document.body.appendChild(pill); }
+  pill.hidden = busyN === 0;
+}
+function errMsg(e) { return (e && e.message ? String(e.message).replace(/^Error:\s*/, "") : "") || "Veza s Google Diskom nije uspjela. Pokušaj ponovno."; }
+
+/* ---------- multi-admin data (Google version) ---------- */
+function isQ(id) { return !!(ui.adm && ui.adm.quarantine && ui.adm.quarantine[id]); }
+function adminName(id) { if (id === "main") return "Glavni"; var a = ui.adm && ui.adm.admins.filter(function (x) { return x.id === id; })[0]; return a ? a.name : "bivši admin"; }
+function setAdm(v) { if (v && !v.error) { ui.adm = v; if (ui.owner) importAccepted(); } else if (v && v.error) toast(v.error); render(); }
+function importAccepted() {
+  if (!ui.adm || !ui.owner) return;
+  var done = [];
+  ui.adm.pending.forEach(function (p) {
+    if (p.status === "accepted") {
+      if (!byId(p.id)) { S.players.push({ id: p.id, name: p.name, r: {}, f: {}, note: "" }); toast("Novi član: " + p.name); }
+      done.push(p.id);
+    }
+  });
+  if (done.length) { save(); gas("clearMembers", ui.pin, done).then(function (v) { ui.adm = v; render(); }, function () {}); }
+}
+function othersFor(pid, aid) {
+  var out = [];
+  if (!ui.adm || !ui.adm.ratings) return out;
+  Object.keys(ui.adm.ratings).forEach(function (adId) { var x = ui.adm.ratings[adId][pid]; if (x && x.r && x.r[aid]) out.push(x.r[aid]); });
+  return out;
+}
+function suggestions() {
+  var list = [];
+  if (!ui.adm || !ui.adm.ratings) return list;
+  S.dismissed = S.dismissed || [];
+  S.players.forEach(function (p) {
+    if (isQ(p.id)) return;
+    rateAttrs().forEach(function (a) {
+      var o = othersFor(p.id, a.id); if (!o.length) return;
+      var avg = o.reduce(function (s2, x) { return s2 + x; }, 0) / o.length;
+      var mine = (p.r && p.r[a.id]) || 0;
+      var sug = mine ? Math.round((mine + avg) / 2) : Math.round(avg);
+      if (mine && Math.abs(avg - mine) < 1) return;
+      if (sug === mine) return;
+      var key = p.id + "|" + a.id + "|" + sug;
+      if (S.dismissed.indexOf(key) >= 0) return;
+      list.push({ p: p, a: a, mine: mine, avg: avg, n: o.length, sug: sug, key: key });
+    });
+  });
+  return list;
+}
+function suggestionsHTML() {
+  if (!ui.gas || !ui.adm || !ui.adm.admins.length) return "";
+  var L = suggestions();
+  if (!L.length) return '<div class="card">' + cardHead("scale", "Prijedlozi korekcija") + '<p class="note">' + (Object.keys(ui.adm.ratings || {}).length ? "Tvoje ocjene se slažu s ocjenama ostalih administratora. Nema prijedloga." : "Kad ostali administratori ocijene igrače, ovdje ćeš dobiti prijedloge kako uskladiti svoje ocjene. Njihove ocjene vidiš samo ti, a oni tvoje ne vide.") + "</p></div>";
+  return '<div class="card">' + cardHead("scale", "Prijedlozi korekcija", '<button class="btn sm primary" type="button" data-a2="sugall">Prihvati sve (' + L.length + ")</button>") +
+    '<p class="note">Usporedba tvojih ocjena s prosjekom ostalih administratora. Prijedlog je sredina između tebe i njih.</p><div class="sugs">' +
+    L.slice(0, 30).map(function (x) {
+      return '<div class="sug">' + avatar(x.p.name) + '<div class="grow" style="min-width:0"><b>' + esc(x.p.name) + '</b><div class="note">' + esc(x.a.name) + "</div>" +
+        '<div class="sugnums"><span>ti <b>' + (x.mine || "–") + '</b></span><span>ostali <b>' + x.avg.toFixed(1).replace(".", ",") + "</b> (" + x.n + ')</span><span class="arrow">→ <b>' + x.sug + "</b></span></div></div>" +
+        '<div class="sugbtns"><button class="btn sm primary" type="button" data-sugok="' + esc(x.key) + '">' + ic("check", "sm") + '</button><button class="btn sm" type="button" data-sugno="' + esc(x.key) + '" aria-label="Zanemari">' + ic("x", "sm") + "</button></div></div>";
+    }).join("") + "</div></div>";
+}
+
+/* ---------- Članovi tab ---------- */
+function votesHTML(votes) {
+  var people = [{ id: "main", name: "Glavni" }].concat(ui.adm.admins);
+  return '<div class="votes">' + people.map(function (a) {
+    var v = votes[a.id];
+    return '<span class="vote ' + (v || "none") + '">' + (v === "yes" ? ic("check", "sm") : v === "no" ? ic("x", "sm") : "–") + esc(a.name) + "</span>";
+  }).join("") + "</div>";
+}
+function daysAgo(ts) { return Math.floor((Date.now() - ts) / 864e5); }
+function clanoviHTML() {
+  if (!ui.adm) return '<div class="card empty"><p class="note">Učitavam…</p></div>';
+  var main = ui.owner, me = ui.adm.me;
+  var nameOf = function (id) { var p = main ? byId(id) : (ui.adm.players || []).filter(function (x) { return x.id === id; })[0]; return p ? p.name : "?"; };
+  var h = "";
+  /* new members */
+  var pend = ui.adm.pending.filter(function (p) { return p.status === "pending" || (main && p.status === "rejected"); });
+  h += '<div class="card">' + cardHead("plus", "Novi članovi") +
+    '<p class="note">' + (main ? "Novog člana odobravaju svi administratori, a tvoja odluka je konačna. Igrače koje dodaš ti u kartici Igrači primaju se odmah." : "Predloži novog člana. Primljen je kad ga odobre svi administratori ili glavni administrator.") + "</p>" +
+    '<div class="row"><input type="text" id="newmember" class="grow" placeholder="Ime i prezime" aria-label="Ime novog člana"><button class="btn primary" type="button" data-a2="propose">' + ic("plus", "sm") + "Predloži</button></div>" +
+    (pend.length ? pend.map(function (p) {
+      var my = p.votes[me];
+      return '<div class="item"><div class="item-h">' + avatar(p.name) + '<div class="grow" style="min-width:0"><b>' + esc(p.name) + '</b><div class="note">Predložio ' + esc(p.byName) + " · " + (p.status === "rejected" ? "odbijen" : "čeka odobrenje") + "</div></div></div>" + votesHTML(p.votes) +
+        (p.status === "rejected" ? '<div class="row"><button class="btn sm" type="button" data-clr="' + p.id + '">Ukloni s popisa</button></div>' :
+          '<div class="row"><button class="btn sm' + (my === "yes" ? " primary" : "") + '" type="button" data-mvote="' + p.id + '" data-yes="1">' + ic("check", "sm") + (main ? "Primi" : "Za") + '</button><button class="btn sm' + (my === "no" ? " danger" : "") + '" type="button" data-mvote="' + p.id + '" data-yes="0">' + ic("x", "sm") + (main ? "Odbij" : "Protiv") + "</button></div>") + "</div>";
+    }).join("") : "") + "</div>";
+  /* quarantine */
+  var qids = Object.keys(ui.adm.quarantine || {}).filter(function (id) { return nameOf(id) !== "?"; });
+  var soon = [];
+  if (main) S.players.forEach(function (p) { var a = ui.adm.activity[p.id]; if (a && !isQ(p.id) && daysAgo(a) >= 45) soon.push({ p: p, d: daysAgo(a) }); });
+  h += '<div class="card">' + cardHead("lock", "Karantena") +
+    '<p class="note">Tko 2 mjeseca nije označen da dolazi na termin, automatski ide u karantenu i ne ulazi u ekipe. Vraća se kad većina administratora glasa za, ili odmah ako glavni administrator glasa za.</p>' +
+    (qids.length ? qids.map(function (id) {
+      var q = ui.adm.quarantine[id], my = q.votes[me];
+      return '<div class="item"><div class="item-h">' + avatar(nameOf(id)) + '<div class="grow"><b>' + esc(nameOf(id)) + '</b><div class="note">U karanteni ' + daysAgo(q.since) + " dana</div></div></div>" + votesHTML(q.votes) +
+        '<div class="row"><button class="btn sm' + (my === "yes" ? " primary" : "") + '" type="button" data-qvote="' + id + '" data-yes="1">' + ic("check", "sm") + (main ? "Vrati u ekipu" : "Za povratak") + '</button><button class="btn sm' + (my === "no" ? " danger" : "") + '" type="button" data-qvote="' + id + '" data-yes="0">' + ic("x", "sm") + "Protiv</button></div></div>";
+    }).join("") : '<p class="note"><b>Nitko nije u karanteni.</b></p>') +
+    (soon.length ? '<div><span class="lbl">Uskoro u karanteni</span><div class="chips">' + soon.map(function (x) { return '<span class="chip">' + esc(x.p.name) + " · " + x.d + " dana</span>"; }).join("") + "</div></div>" : "") + "</div>";
+  if (!main) return h;
+  h += '<div class="card">' + cardHead("users", "Administratori") +
+    '<p class="note">Administratori ocjenjuju igrače svojim ocjenama. Ne vide tvoje ocjene ni bilješke, a ti dobivaš prijedloge korekcija u kartici Igrači. Svaki se prijavljuje svojim PIN-om preko iste poveznice.</p>' +
+    '<div class="item"><div class="item-h"><span class="ib">' + ic("lock") + '</span><div class="grow"><b>Ti</b><div class="note">Glavni administrator</div></div></div></div>' +
+    ui.adm.admins.map(function (a) {
+      var rr = (ui.adm.ratings || {})[a.id] || {};
+      var nr = Object.keys(rr).filter(function (k) { return rr[k] && rr[k].r && Object.keys(rr[k].r).length; }).length;
+      return '<div class="item"><div class="item-h">' + avatar(a.name) + '<div class="grow"><b>' + esc(a.name) + '</b><div class="note">Ocijenio ' + nr + " igrača</div></div>" +
+        (ui.delAdmin === a.id ? '<span class="row"><button class="btn sm danger" type="button" data-deladm="' + a.id + '">Da, ukloni</button><button class="btn sm" type="button" data-a2="nodeladm">Ne</button></span>' : '<button class="btn sm" type="button" data-askadm="' + a.id + '" aria-label="Ukloni ' + esc(a.name) + '">' + ic("trash", "sm") + "</button>") + "</div></div>";
+    }).join("") +
+    '<div class="row"><input type="text" id="admname" class="grow" placeholder="Ime administratora" aria-label="Ime administratora"><input type="password" id="admpin" inputmode="numeric" placeholder="Njegov PIN" aria-label="PIN administratora" style="width:130px"><button class="btn primary" type="button" data-a2="addadm">' + ic("plus", "sm") + "Dodaj</button></div>" +
+    '<p class="note">PIN koji ovdje upišeš javi administratoru osobno. Neka ga ne dijeli s drugima.</p></div>';
+  return h;
+}
+
+/* ---------- other admins: rating screen ---------- */
+function myR(pid) { var m = ui.adm.myRatings || (ui.adm.myRatings = {}); return m[pid] || (m[pid] = { r: {}, f: {} }); }
+function myScore(pid) {
+  var x = (ui.adm.myRatings || {})[pid] || { r: {} }, s = 0, n = 0;
+  (ui.adm.attrs || []).forEach(function (a) { if (a.type === "rate" && x.r[a.id]) { s += x.r[a.id]; n++; } });
+  return n ? s / n : 0;
+}
+var ratTimer = null;
+function saveMine() {
+  clearTimeout(ratTimer);
+  ratTimer = setTimeout(function () {
+    gas("saveMyRatings", ui.pin, JSON.stringify(ui.adm.myRatings || {})).then(function (r) { if (r && r.error) toast(r.error); }, function (e) { toast(errMsg(e)); });
+  }, 800);
+}
+function adminRateHTML() {
+  var players = (ui.adm.players || []).slice().sort(function (a, b) { return a.name.localeCompare(b.name, "hr"); });
+  var q = ui.q.toLowerCase();
+  var h = '<div class="card">' + cardHead("star", "Moje ocjene", '<span class="tag" style="font-size:.85rem;padding:5px 11px">' + players.filter(function (p) { return myScore(p.id); }).length + " / " + players.length + "</span>") +
+    '<p class="note">Ocijeni igrače kako ih ti vidiš. Tvoje ocjene vidi samo glavni administrator i koristi ih za usklađivanje.</p>' +
+    '<div class="field">' + ic("search", "sm") + '<input type="text" id="q" aria-label="Traži igrača" placeholder="Traži igrača" value="' + esc(ui.q) + '"></div>';
+  var ed = ui.edit && players.filter(function (p) { return p.id === ui.edit; })[0];
+  if (ed) {
+    var x = myR(ed.id);
+    h += '<div class="editor" id="editor"><div class="ed-top">' + avatar(ed.name, "lg") + '<div class="grow"><b style="font-size:1.1rem">' + esc(ed.name) + "</b>" + (isQ(ed.id) ? '<div class="note">U karanteni</div>' : "") + "</div>" + (myScore(ed.id) ? ring(myScore(ed.id), "lg") : "") + "</div>" +
+      '<div class="rate">' + ui.adm.attrs.filter(function (a) { return a.type === "rate"; }).map(function (a) {
+        var v = x.r[a.id] || 0;
+        return '<div class="rrow"><span class="ra"><span class="ib">' + ic(attrIcon(a), "sm") + "</span>" + esc(a.name) + '</span><div class="dots">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" class="' + (n <= v ? "on" : "") + '" data-mr="' + a.id + '" data-v="' + n + '">' + n + "</button>"; }).join("") + "</div></div>";
+      }).join("") + "</div>" +
+      '<div class="chips">' + ui.adm.attrs.filter(function (a) { return a.type === "flag"; }).map(function (a) { return '<button type="button" class="chip' + (a.bad ? " no" : "") + '" data-mf="' + a.id + '" aria-pressed="' + !!x.f[a.id] + '">' + ic(attrIcon(a), "sm") + esc(a.name) + "</button>"; }).join("") + "</div>" +
+      '<button class="btn primary" type="button" data-act="close">' + ic("check") + "Gotovo</button></div>";
+  }
+  h += '<div class="plist">' + players.filter(function (p) { return p.id !== ui.edit && (!q || p.name.toLowerCase().indexOf(q) >= 0); }).map(function (p) {
+    var s = myScore(p.id);
+    return '<div class="prow" role="button" tabindex="0" data-edit="' + esc(p.id) + '">' + avatar(p.name) + '<div class="info"><span class="nm">' + esc(p.name) + "</span>" + (isQ(p.id) ? '<span class="tags"><span class="tag bad">karantena</span></span>' : s ? "" : '<span class="tags"><span class="tag">nije ocijenjen</span></span>') + "</div>" + (s ? ring(s) : "") + "</div>";
+  }).join("") + "</div></div>";
+  return h;
+}
+
+/* ---------- scoreboard for results ---------- */
+function sbState() {
+  var n = S.draft ? S.draft.length : 2;
+  if (!ui.sb || ui.sb.a >= n || ui.sb.b >= n || ui.sb.a === ui.sb.b) ui.sb = { a: 0, b: 1, ga: 0, gb: 0 };
+  return ui.sb;
+}
+function resultsHTML() {
+  var sb = sbState(), n = S.draft.length;
+  var side = function (k) {
+    var t = sb[k], g = sb["g" + k];
+    return '<div class="sbside"><button type="button" class="sbteam c' + t + '" data-sbteam="' + k + '"' + (n > 2 ? "" : " disabled") + ">" + jersey(t) + "<span>" + esc(teamName(t)) + "</span>" + (n > 2 ? ic("refresh", "sm") : "") + "</button>" +
+      '<div class="stepper"><button type="button" data-sb="' + k + '-" aria-label="Manje golova">−</button><b>' + g + '</b><button type="button" data-sb="' + k + '+" aria-label="Više golova">+</button></div></div>';
+  };
+  var rows = S.matches.map(function (m, i) {
+    var w = m.ga > m.gb ? "a" : m.gb > m.ga ? "b" : "";
+    return '<div class="mrow' + (i === ui.newMatch ? " fresh" : "") + '"><span class="mt c' + m.a + (w === "a" ? " win" : "") + '">' + esc(teamName(m.a)) + '</span><span class="msc">' + m.ga + "<i>:</i>" + m.gb + '</span><span class="mt c' + m.b + (w === "b" ? " win" : "") + '">' + esc(teamName(m.b)) + '</span><button class="btn sm" type="button" data-delm="' + i + '" aria-label="Obriši utakmicu">' + ic("x", "sm") + "</button></div>";
+  }).join("");
+  return '<div class="card">' + cardHead("trophy", "Rezultat", S.matches.length ? '<span class="tag" style="font-size:.85rem;padding:5px 11px">' + S.matches.length + " utakm.</span>" : "") +
+    (rows ? '<div class="mlist">' + rows + "</div>" : '<p class="note">Nakon igre upiši rezultat. ' + (n > 2 ? "Kod rotacije upiši svaku utakmicu posebno, a ekipu promijeniš dodirom na nju." : "Može i više utakmica zaredom.") + "</p>") +
+    '<div class="scoreboard">' + side("a") + '<span class="sbcolon">:</span>' + side("b") + "</div>" +
+    '<button class="btn primary big wide" type="button" data-act="addmatch">' + ic("plus") + "Dodaj utakmicu</button>" +
+    (S.matches.length ? '<button class="btn big wide" type="button" data-act="savegame">' + ic("trophy") + "Spremi u povijest</button>" + (S.autoAdj ? '<p class="note">Jačina igrača lagano će se popraviti prema rezultatu.</p>' : "") : "") + "</div>";
+}
+
+/* ---------- quick entry: match typed names to players ---------- */
+function norm(t) { return String(t || "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/đ/g, "d").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+function splitNames(txt) {
+  return String(txt || "").split(/[\n,;]+|\s+i\s+|\s+&\s+/).map(function (x) {
+    return x.replace(/^\s*(\d+[.)]?|[-*•+✅✔️☑️⚽👍]+)\s*/u, "").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, "").trim();
+  }).filter(function (x) {
+    var n = norm(x);
+    if (n.length < 2 || /:\s*$/.test(x) || n.split(" ").length > 3 || /\d/.test(n)) return false;
+    return !/^(futsal|termin|dolaze|dolazi|popis|ekipa|ekipe|nogomet|ponedjeljak|utorak|srijeda|cetvrtak|petak|subota|nedjelja|danas|sutra)\b/.test(n);
+  });
+}
+function matchName(token) {
+  var t = norm(token), parts = t.split(" ");
+  var cands = S.players.filter(function (p) { return !isQ(p.id); }).map(function (p) {
+    var n = norm(p.name), w = n.split(" "), sc = 0;
+    if (n === t) sc = 100;
+    else if (n.indexOf(t) === 0) sc = 80;
+    else if (w.indexOf(parts[0]) >= 0 && (parts.length === 1 || w.some(function (x) { return parts[1] && x.indexOf(parts[1]) === 0; }))) sc = parts.length > 1 ? 90 : 70;
+    else if (w.some(function (x) { return x.indexOf(t) === 0 && t.length >= 3; })) sc = 50;
+    else if (t.length >= 4 && n.indexOf(t) >= 0) sc = 30;
+    return { p: p, sc: sc };
+  }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; });
+  if (!cands.length) return { token: token };
+  if (cands.length > 1 && cands[0].sc === cands[1].sc) return { token: token, many: cands.filter(function (x) { return x.sc === cands[0].sc; }).map(function (x) { return x.p; }) };
+  return { token: token, p: cands[0].p };
+}
+function quickApply(replace) {
+  var txt = document.getElementById("quicknames").value;
+  ui.quick = txt;
+  var res = splitNames(txt).map(matchName), ids = [];
+  res.forEach(function (r) { if (r.p && ids.indexOf(r.p.id) < 0) ids.push(r.p.id); });
+  if (!res.length) { toast("Upiši barem jedno ime."); return; }
+  S.present = replace ? ids : S.present.concat(ids.filter(function (id) { return S.present.indexOf(id) < 0; }));
+  ui.quickRes = res.filter(function (r) { return !r.p; });
+  save(); render();
+  toast("Označeno: " + ids.length + (ui.quickRes.length ? " · " + ui.quickRes.length + " nisam prepoznao" : ""));
+}
+function quickResultHTML() {
+  var r = ui.quickRes || [];
+  if (!r.length) return "";
+  return '<div class="warn">' + ic("alert") + '<div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span>Nisam siguran za ova imena:</span>' +
+    r.map(function (x, i) {
+      if (x.many) return '<div class="row" style="gap:6px"><b>' + esc(x.token) + '</b> je možda: ' + x.many.map(function (p) { return '<button class="btn sm" type="button" data-qpick="' + i + '" data-pid="' + esc(p.id) + '">' + esc(p.name) + "</button>"; }).join("") + "</div>";
+      return '<div class="row" style="gap:6px"><b>' + esc(x.token) + '</b> nije u bazi. <button class="btn sm primary" type="button" data-qnew="' + i + '">' + ic("plus", "sm") + "Dodaj kao novog igrača</button></div>";
+    }).join("") + '<button class="btn sm" type="button" data-a2="quickclear" style="align-self:flex-start">Zatvori</button></div></div>';
+}
+
+/* ---------- second click handler for the new controls ---------- */
+app.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-qpick],[data-qnew],[data-a2],[data-sb],[data-sbteam],[data-mvote],[data-qvote],[data-clr],[data-askadm],[data-deladm],[data-newkey],[data-copylink],[data-sugok],[data-sugno],[data-mr],[data-mf]");
+  if (!b) return;
+  var d = b.dataset;
+  if (d.qpick != null) {
+    if (S.present.indexOf(d.pid) < 0) S.present.push(d.pid);
+    ui.quickRes.splice(+d.qpick, 1); save(); render(); toast((byId(d.pid) || {}).name + " je označen."); return;
+  }
+  if (d.qnew != null) {
+    var nx = ui.quickRes[+d.qnew], np = { id: uid(), name: nx.token.replace(/^\w/, function (c) { return c.toUpperCase(); }), r: {}, f: {}, note: "" };
+    S.players.push(np); S.present.push(np.id); ui.quickRes.splice(+d.qnew, 1); save(); render();
+    toast(np.name + " je dodan. Ocijeni ga u kartici Igrači."); return;
+  }
+  if (d.sb) { var sb = sbState(), k = "g" + d.sb[0]; sb[k] = Math.max(0, Math.min(99, sb[k] + (d.sb[1] === "+" ? 1 : -1))); render(); return; }
+  if (d.sbteam) { var s2 = sbState(), other = d.sbteam === "a" ? "b" : "a", nx = s2[d.sbteam]; do { nx = (nx + 1) % S.draft.length; } while (nx === s2[other]); s2[d.sbteam] = nx; render(); return; }
+  if (d.mr) { var x = myR(ui.edit); x.r[d.mr] = +d.v; saveMine(); render(); return; }
+  if (d.mf) { var y = myR(ui.edit); y.f[d.mf] = !y.f[d.mf]; saveMine(); render(); return; }
+  if (d.sugok || d.sugno) {
+    var key = d.sugok || d.sugno, parts = key.split("|"), p = byId(parts[0]);
+    if (d.sugok && p) { p.r = p.r || {}; p.r[parts[1]] = +parts[2]; toast(p.name + ": ocjena promijenjena na " + parts[2]); }
+    else { S.dismissed = S.dismissed || []; S.dismissed.push(key); }
+    save(); render(); return;
+  }
+  if (d.mvote) { gas("voteMember", ui.pin, d.mvote, d.yes === "1").then(setAdm, function (er) { toast(errMsg(er)); }); return; }
+  if (d.qvote) { gas("voteQuarantine", ui.pin, d.qvote, d.yes === "1").then(function (v) { setAdm(v); toast(v && !v.quarantine[d.qvote] ? "Igrač je vraćen u ekipu." : "Glas je zabilježen."); }, function (er) { toast(errMsg(er)); }); return; }
+  if (d.clr) { gas("clearMembers", ui.pin, [d.clr]).then(setAdm, function (er) { toast(errMsg(er)); }); return; }
+  if (d.askadm) { ui.delAdmin = d.askadm; render(); return; }
+  if (d.deladm) { ui.delAdmin = null; gas("removeAdmin", ui.pin, d.deladm).then(function (v) { setAdm(v); toast("Administrator je uklonjen."); }, function (er) { toast(errMsg(er)); }); return; }
+  if (d.newkey) { gas("newKey", ui.pin, d.newkey).then(function (k) { ui.keys = k; render(); toast("Napravljena je nova poveznica. Stara više ne vrijedi."); }, function (er) { toast(errMsg(er)); }); return; }
+  if (d.copylink) { copyText(d.copylink); return; }
+  switch (d.a2) {
+    case "propose":
+      var nm = (document.getElementById("newmember").value || "").trim();
+      if (!nm) { toast("Upiši ime novog člana."); return; }
+      gas("proposeMember", ui.pin, nm).then(function (v) { setAdm(v); toast(ui.owner ? nm + " je primljen." : "Prijedlog je poslan ostalim administratorima."); }, function (er) { toast(errMsg(er)); });
+      break;
+    case "addadm":
+      var an = (document.getElementById("admname").value || "").trim(), ap = (document.getElementById("admpin").value || "").trim();
+      gas("addAdmin", ui.pin, an, ap).then(function (v) { if (v && v.error) { toast(v.error); return; } setAdm(v); toast(an + " je sada administrator."); }, function (er) { toast(errMsg(er)); });
+      break;
+    case "nodeladm": ui.delAdmin = null; render(); break;
+    case "quickset": quickApply(true); break;
+    case "invjpg": if (!S.when && !(S.place && S.place.name)) { toast("Prvo upiši datum ili mjesto termina."); return; } exportInvite(); break;
+    case "invcopy": copyText(inviteText(inviteInfo())); break;
+    case "quickadd": quickApply(false); break;
+    case "quickclear": ui.quickRes = []; ui.quick = ""; render(); break;
+    case "noinstall": lsSet("fe_noinstall", "1"); render(); break;
+    case "usekey":
+      var raw = (document.getElementById("keypaste").value || "").trim(), m = raw.match(/[?&]k=([A-Za-z0-9]+)/), key = m ? m[1] : (/^[A-Za-z0-9]{8,}$/.test(raw) ? raw : "");
+      if (!key) { toast("To nije osobna poveznica. Kopiraj cijelu poveznicu iz poruke."); return; }
+      lsSet("fe_key", key); ui.key = key;
+      gas("init", key).then(function (r) { ui.me = r.me || null; ui.rsvp = r.rsvp || ui.rsvp; render(); toast(ui.me && !ui.me.invalid ? "Bok " + ui.me.n + "!" : "Ta poveznica ne vrijedi."); }, function (er) { toast(errMsg(er)); });
+      break;
+    case "keys": gas("getKeys", ui.pin, JSON.stringify(S.players.map(function (p) { return p.id; }))).then(function (k) { ui.keys = k; render(); }, function (er) { toast(errMsg(er)); }); break;
+    case "sugall": suggestions().forEach(function (x) { x.p.r = x.p.r || {}; x.p.r[x.a.id] = x.sug; }); save(); render(); toast("Sve korekcije su prihvaćene."); break;
+    case "refreshadm": gas("getAdminData", ui.pin).then(setAdm, function (er) { toast(errMsg(er)); }); break;
+  }
+});
+
+/* ---------- map picker ---------- */
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  return new Promise(function (res, rej) {
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = (window.LEAFLET_BASE || "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/") + "leaflet.min.css"; document.head.appendChild(l);
+    var sc = document.createElement("script"); sc.src = (window.LEAFLET_BASE || "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/") + "leaflet.min.js"; sc.onload = function () { res(); }; sc.onerror = rej; document.head.appendChild(sc);
+  });
+}
+function openMap() {
+  var canMap = ui.local;
+  var cur = S.place || null, pick = cur && cur.lat != null ? { lat: cur.lat, lng: cur.lng } : null;
+  var ov = document.createElement("div"); ov.className = "overlay";
+  ov.innerHTML = '<div class="mapbox" role="dialog" aria-label="Odaberi mjesto">' +
+    '<div class="card-h"><div class="t"><span class="ib">' + ic("map") + '</span><h2>Odaberi mjesto</h2></div><button class="btn sm" type="button" data-x>' + ic("x", "sm") + "</button></div>" +
+    (canMap ? '<div class="row"><div class="grow field">' + ic("search", "sm") + '<input type="text" id="mapq" placeholder="Traži dvoranu, školu ili adresu"></div><button class="btn" type="button" data-s>Traži</button></div><div class="mapres" id="mapres"></div><div id="map"></div><p class="note">Klikni na karti točno mjesto igranja. Karta © OpenStreetMap.</p>'
+      : '<div class="warn">' + ic("map") + "<span>Karta radi u verziji na Google Disku i u lokalnoj datoteci. Ovdje samo upiši naziv mjesta, a gumb Karta će ga potražiti na Google Kartama.</span></div>") +
+    '<div><label class="lbl" for="placename">Naziv mjesta</label><input type="text" id="placename" placeholder="npr. Dvorana OŠ Krapina" value="' + esc(cur ? cur.name : "") + '"></div>' +
+    '<label class="row" style="gap:8px;font-weight:600"><input type="checkbox" id="placefav" checked> Spremi u česta mjesta</label>' +
+    (S.venues.length ? '<div><span class="lbl">Česta mjesta</span><div class="chips">' + S.venues.map(function (v) { return '<span class="chip" style="cursor:default">' + esc(v.name) + ' <button type="button" class="btn sm danger" style="padding:2px 6px" data-delv="' + esc(v.id) + '" aria-label="Obriši ' + esc(v.name) + '">' + ic("trash", "sm") + "</button></span>"; }).join("") + "</div></div>" : "") +
+    '<div class="row"><button class="btn primary" type="button" data-ok>' + ic("check") + 'Spremi mjesto</button><button class="btn" type="button" data-x>Odustani</button></div></div>';
+  document.body.appendChild(ov);
+  var nameEl = ov.querySelector("#placename"), map = null, marker = null;
+  function close() { if (map) map.remove(); ov.remove(); }
+  function setPick(lat, lng, label) {
+    pick = { lat: +lat.toFixed(6), lng: +lng.toFixed(6) };
+    if (map) { if (marker) marker.setLatLng([lat, lng]); else marker = L.circleMarker([lat, lng], { radius: 11, color: "#fff", weight: 3, fillColor: "#0B7A4F", fillOpacity: 1 }).addTo(map); }
+    if (label && !nameEl.value.trim()) nameEl.value = label;
+  }
+  function shortName(r) { var n = r.name || ""; var parts = String(r.display_name || "").split(","); return n || parts.slice(0, 2).join(",").trim(); }
+  ov.addEventListener("click", function (e) {
+    if (e.target.closest("[data-x]") || e.target === ov) { close(); return; }
+    var dv = e.target.closest("[data-delv]");
+    if (dv) { S.venues = S.venues.filter(function (v) { return v.id !== dv.dataset.delv; }); save(); dv.closest(".chip").remove(); render(); return; }
+    if (e.target.closest("[data-s]")) { search(); return; }
+    var rb = e.target.closest("[data-lat]");
+    if (rb) { var la = +rb.dataset.lat, lo = +rb.dataset.lng; nameEl.value = rb.dataset.name; setPick(la, lo); if (map) map.setView([la, lo], 17); ov.querySelector("#mapres").innerHTML = ""; return; }
+    if (e.target.closest("[data-ok]")) {
+      var nm = nameEl.value.trim();
+      if (!nm) { toast("Upiši naziv mjesta."); nameEl.focus(); return; }
+      S.place = { name: nm, lat: pick ? pick.lat : null, lng: pick ? pick.lng : null };
+      if (ov.querySelector("#placefav").checked && !S.venues.some(function (v) { return v.name === nm; })) S.venues.push({ id: uid(), name: nm, lat: S.place.lat, lng: S.place.lng });
+      save(); close(); render(); toast("Mjesto je spremljeno.");
+    }
+  });
+  function search() {
+    var q = ov.querySelector("#mapq").value.trim(); if (!q) return;
+    var box = ov.querySelector("#mapres"); box.innerHTML = '<p class="note">Tražim…</p>';
+    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=hr&q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (list) {
+      box.innerHTML = list.length ? list.map(function (r) { return '<button type="button" data-lat="' + r.lat + '" data-lng="' + r.lon + '" data-name="' + esc(shortName(r)) + '"><b>' + esc(shortName(r)) + '</b><div class="note">' + esc(r.display_name) + "</div></button>"; }).join("") : '<p class="note">Ništa nije pronađeno. Pokušaj drugačije ili klikni na kartu.</p>';
+    }).catch(function () { box.innerHTML = '<p class="note">Pretraga trenutno ne radi. Klikni mjesto na karti.</p>'; });
+  }
+  if (!canMap) { nameEl.focus(); return; }
+  ov.querySelector("#mapq").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); search(); } });
+  loadLeaflet().then(function () {
+    map = L.map(ov.querySelector("#map")).setView(pick ? [pick.lat, pick.lng] : [45.815, 15.982], pick ? 16 : 8);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    if (pick) setPick(pick.lat, pick.lng);
+    map.on("click", function (e) {
+      setPick(e.latlng.lat, e.latlng.lng);
+      fetch("https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&accept-language=hr&lat=" + e.latlng.lat + "&lon=" + e.latlng.lng).then(function (r) { return r.json(); }).then(function (r) { if (r && !nameEl.value.trim()) nameEl.value = shortName(r); }).catch(function () {});
+    });
+    setTimeout(function () { map.invalidateSize(); }, 150);
+  }).catch(function () { ov.querySelector("#map").outerHTML = '<div class="warn">' + ic("alert") + "<span>Karta se nije učitala. Provjeri internetsku vezu ili samo upiši naziv mjesta.</span></div>"; });
+}
+
+/* ---------- drag between teams ---------- */
+var drag = null;
+app.addEventListener("pointerdown", function (e) {
+  var li = e.target.closest("li[data-drag]");
+  if (!li || e.button > 0) return;
+  e.preventDefault();
+  var r = li.getBoundingClientRect();
+  drag = { id: li.dataset.drag, from: +li.dataset.from, li: li, dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, ghost: null, over: null, pid: e.pointerId };
+  try { li.setPointerCapture(e.pointerId); } catch (er) {}
+  document.body.style.userSelect = "none"; document.body.style.webkitUserSelect = "none";
+});
+app.addEventListener("mousedown", function (e) { if (e.target.closest("li[data-drag]")) e.preventDefault(); });
+function dragMove(e) {
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.ghost) {
+    if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 6) return;
+    var g = document.createElement("div"); g.className = "ghost";
+    g.innerHTML = drag.li.querySelector(".av").outerHTML + "<span></span>";
+    g.querySelector("span:last-child").textContent = drag.li.querySelector(".nm").textContent;
+    document.body.appendChild(g); drag.ghost = g; drag.li.classList.add("dragging");
+  }
+  drag.ghost.style.left = (e.clientX - 20) + "px"; drag.ghost.style.top = (e.clientY - drag.dy) + "px";
+  var el = document.elementFromPoint(e.clientX, e.clientY), team = el && el.closest("[data-team]");
+  if (drag.over && drag.over !== team) drag.over.classList.remove("over");
+  if (team && +team.dataset.team !== drag.from) { team.classList.add("over"); drag.over = team; } else drag.over = null;
+  var m = 70; if (e.clientY < m) window.scrollBy(0, -12); else if (e.clientY > window.innerHeight - m) window.scrollBy(0, 12);
+}
+function dragEnd(e) {
+  if (!drag || (e && e.pointerId !== drag.pid)) return;
+  var d = drag; drag = null;
+  document.body.style.userSelect = ""; document.body.style.webkitUserSelect = "";
+  if (d.ghost) d.ghost.remove();
+  d.li.classList.remove("dragging");
+  if (d.over) {
+    var to = +d.over.dataset.team;
+    S.draft[d.from].ids = S.draft[d.from].ids.filter(function (x) { return x !== d.id; });
+    S.draft[to].ids.push(d.id); save(); render();
+    var p = byId(d.id); toast((p ? p.name : "Igrač") + " → " + teamName(to));
+  }
+}
+window.addEventListener("pointermove", dragMove);
+window.addEventListener("pointerup", dragEnd);
+window.addEventListener("pointercancel", dragEnd);
+
+/* ---------- boot ---------- */
+render();
+if (GAS) {
+  ui.local = true; ui.gas = true; ui.loading = false;
+  var bootKey = function (key) {
+  if (key) lsSet("fe_key", key);
+  ui.key = key || lsGet("fe_key") || "";
+  gas("init", ui.key).then(function (r) {
+    r = r || {};
+    ui.me = r.me || null;
+    try { PUB = r.pub ? JSON.parse(r.pub) : {}; } catch (e) { PUB = {}; }
+    ui.rsvp = r.rsvp || null;
+    ui.gasHasPin = !!r.hasPin; render();
+    var sp = null; try { sp = sessionStorage.getItem("fe_pin"); } catch (e) {}
+    if (sp && ui.gasHasPin) gasLogin(sp, false);
+  }, function () { ui.dbErr = "Veza s Google Diskom nije uspjela. Osvježi stranicu."; render(); });
+  };
+  try { google.script.url.getLocation(function (loc) { bootKey(loc && loc.parameter && loc.parameter.k); }); } catch (e) { bootKey(null); }
+  return;
+}
+var use = window.claude && window.claude.use;
+if (!use) {
+  ui.local = true;
+  var TABS = ["danas", "igraci", "povijest", "postavke"];
+  var fromHash = function () {
+    var h = location.hash.slice(1);
+    ui.tab = TABS.indexOf(h) >= 0 ? h : "danas"; ui.edit = null; ui.q = "";
+  };
+  window.addEventListener("hashchange", function () { fromHash(); render(); window.scrollTo(0, 0); });
+  fromHash();
+  enterLocal();
+  return;
+}
+window.claude.use("downloads").then(function (dl) { cap.dl = dl; }).catch(function () {});
+window.claude.use("user").then(function (user) {
+  cap.user = user;
+  if (!user) return null;
+  return user.isOwner().then(function (own) {
+    if (!own) return null;
+    ui.owner = true; render();
+    return Promise.all([window.claude.use("db"), user.id(), window.claude.use("artifact")]).then(function (r) {
+      cap.db = r[0]; cap.art = r[2];
+      if (!cap.db || !r[1]) { ui.loading = false; ui.dbErr = "Baza igrača nije dostupna u ovom prikazu. Otvori stranicu dok si prijavljen u Claude."; render(); return; }
+      cap.ref = cap.db.doc("data/users/" + r[1] + "/state");
+      var timer = setTimeout(function () { ui.loading = false; ui.dbErr = "Baza se predugo učitava. Provjeri vezu."; render(); }, 10000);
+      return cap.ref.get().then(function (snap) {
+        clearTimeout(timer);
+        if (snap.exists) {
+          S = normalize(snap.data() || {}); onLoaded();
+        }
+        ui.loading = false; ui.dbErr = ""; render();
+      }, function () { clearTimeout(timer); ui.loading = false; ui.dbErr = "Baza se nije učitala. Osvježi stranicu."; render(); });
+    });
+  });
+}).catch(function () {});
+})();
+</script>
+
+</body></html>

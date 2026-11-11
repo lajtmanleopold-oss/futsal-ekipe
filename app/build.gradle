@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+def run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+// lozinka za ključ je u app/keystore-password.txt (repozitorij je privatan)
+def ksPassword = System.getenv("KEYSTORE_PASSWORD") ?: file("keystore-password.txt").text.trim()
+
+android {
+    namespace 'hr.futsal.ekipe'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "hr.futsal.ekipe"
+        minSdk 26
+        targetSdk 34
+        versionCode run
+        versionName "1." + run
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("futsal.keystore")
+            storePassword ksPassword
+            keyAlias "futsal"
+            keyPassword ksPassword
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
