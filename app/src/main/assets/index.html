@@ -288,9 +288,12 @@ body.busy::after{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-ind
 .overlay img{max-height:74vh;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .overlay p{color:#fff;margin:0;text-align:center;font-weight:600}
 .field input[type=text],.field input[type=password]{padding-left:42px}
-.team li.draggable{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.team li.draggable{user-select:none;-webkit-user-select:none}
 .team li.draggable:hover{background:var(--surface2)}
-.team li .grip{color:var(--muted);display:grid;place-items:center;width:20px;flex:none}
+.team li .grip{color:var(--ink);display:grid;place-items:center;width:40px;height:44px;margin:-6px -4px -6px -8px;flex:none;border-radius:10px;cursor:grab;touch-action:none}
+.team li .grip:active{background:var(--soft);cursor:grabbing}
+.dragtip svg{flex:none;color:var(--ink)}
+.seg.big button{padding:10px 24px;font-size:1.1rem}
 .team li.dragging{opacity:.35}
 .team.over{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
 .team ol.droparea{min-height:56px}
@@ -409,13 +412,15 @@ function normalize(d) {
   if (!base.teamNames || base.teamNames.join("|") === OLD_TEAMS) base.teamNames = DEFAULT_TEAMS.slice();
   base.attrs.forEach(function (a) { if (a.id === "wantsGoal" && a.name === "Želi biti na golu") a.name = "Može / želi na gol"; });
   if (!Array.isArray(base.venues)) base.venues = [];
-  if (!Array.isArray(base.history)) base.history = [];
+  base.history = []; base.matches = []; base.autoAdj = false; delete base.driveUrl; delete base.driveLast;
+  base.players.forEach(function (p) { delete p.adj; });
   if (base.inviteNote && !base.headline) { base.headline = base.inviteNote; } delete base.inviteNote;
   if (!Array.isArray(base.matches)) base.matches = [];
   return base;
 }
 function blankState() {
-  return { v: 1, attrs: defaultAttrs(), players: [], conflicts: [], teamNames: DEFAULT_TEAMS.slice(), teamCount: 2, present: [], termin: "", when: "", place: null, venues: [], draft: null, cap: 0, dur: 90, repeat: false, history: [], autoAdj: true, eventId: "", matches: [] };
+  return { v: 1, attrs: defaultAttrs(), players: [], conflicts: [], teamNames: DEFAULT_TEAMS.slice(), teamCount: 2, present: [], termin: "", when: "", place: null, venues: [], draft: null, cap: 0, dur: 90, repeat: false, history: [], autoAdj: true, eventId: "", matches: [],
+    headline: "", price: 0, showPrice: false, lastBackup: 0, dismissed: [], apk: "", inviteNote: "" };
 }
 
 var S = blankState();
@@ -446,7 +451,7 @@ function scoreOf(p) {
   var s = 0, w = 0;
   rateAttrs().forEach(function (a) { var v = (p.r && p.r[a.id]) || 3; s += v * a.w; w += a.w; });
   var base = w ? s / w : 3;
-  return Math.max(1, Math.min(5, base + (S.autoAdj ? (p.adj || 0) : 0)));
+  return Math.max(1, Math.min(5, base));
 }
 /* who plays: first `cap` of the present list, the rest wait */
 function presentIds() { return S.present.filter(byId); }
@@ -594,7 +599,6 @@ function autoAdvance() {
   if (!S.repeat || !S.when) return;
   var d = new Date(S.when); if (isNaN(d)) return;
   if (Date.now() < d.getTime() + (S.dur || 90) * 60000 + 6 * 36e5) return;
-  if (S.matches.length) { ui.pastWarn = true; return; }
   nextWeek(); save(); toast("Postavljen sljedeći termin: " + fmtWhen(S.when));
 }
 function onLoaded() { ui.pastWarn = false; autoAdvance(); }
@@ -969,6 +973,9 @@ function inviteText(inf) {
   return lines.join("\n");
 }
 
+/* leaving the app (Android): save right away */
+window.__fePause = function () { try { flush(); } catch (e) {} };
+
 /* ---------- save / share any picture ---------- */
 function saveCanvas(make, name) {
   var go = function () {
@@ -1135,7 +1142,7 @@ function publicHTML(pub, ownerPreview) {
 }
 function tabsHTML() {
   var t = ui.isAdmin ? [["ocjene", "Ocjene", "star"], ["clanovi", "Članovi", "lock"], ["javno", "Javno", "eye"]] :
-    [["danas", "Ekipe", "shuffle"], ["igraci", "Igrači", "users"]].concat(ui.gas ? [["clanovi", "Članovi", "lock"]] : []).concat([["povijest", "Povijest", "trophy"], ["postavke", "Postavke", "sliders"]]).concat(ui.local && !ui.gas ? [] : [["javno", "Javno", "eye"]]);
+    [["danas", "Termin", "calendar"], ["ekipe", "Ekipe", "shuffle"], ["igraci", "Igrači", "users"]].concat(ui.gas ? [["clanovi", "Članovi", "lock"]] : []).concat([["postavke", "Postavke", "sliders"]]).concat(ui.local && !ui.gas ? [] : [["javno", "Javno", "eye"]]);
   return '<nav class="tabs" role="tablist" style="--n:' + t.length + '">' + t.map(function (x) { return '<button role="tab" type="button" data-tab="' + x[0] + '" aria-selected="' + (ui.tab === x[0]) + '">' + ic(x[2]) + "<span>" + x[1] + "</span></button>"; }).join("") + "</nav>";
 }
 function cardHead(icon, title, right) {
@@ -1147,14 +1154,13 @@ function danasHTML() {
   var pl = S.place;
   var h = backupWarn() + '<div class="card">' + cardHead("calendar", "Termin i mjesto") +
     '<div class="row"><div class="grow"><label class="lbl" for="when">Datum i vrijeme</label><div class="field">' + ic("calendar", "sm") + '<input type="datetime-local" id="when" value="' + esc(S.when || "") + '"></div></div>' +
-    '<div><span class="lbl">Broj ekipa</span><div class="seg" role="group" aria-label="Broj ekipa">' + [2, 3, 4].map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (S.teamCount === k) + '">' + k + "</button>"; }).join("") + "</div></div></div>" +
+    "</div>" +
     '<div><span class="lbl">Mjesto</span>' + (pl && pl.name ?
       '<div class="place">' + ic("pin") + '<div class="grow" style="min-width:0"><b>' + esc(pl.name) + '</b>' + (pl.lat != null ? '<div class="note">' + (+pl.lat).toFixed(5) + ", " + (+pl.lng).toFixed(5) + "</div>" : "") + '</div><a class="btn sm" target="_blank" rel="noopener" href="' + esc(mapsUrl(pl)) + '">' + ic("map", "sm") + 'Karta</a><button class="btn sm" type="button" data-act="map">Promijeni</button><button class="btn sm" type="button" data-act="noplace" aria-label="Ukloni mjesto">' + ic("x", "sm") + "</button></div>" :
       '<button class="btn" type="button" data-act="map">' + ic("map") + "Odaberi mjesto na karti</button>") + "</div>" +
     '<div class="row"><div><label class="lbl" for="capn">Broj mjesta</label><input type="number" id="capn" min="0" max="40" value="' + (S.cap || "") + '" placeholder="bez ograničenja" style="width:150px"></div>' +
     '<div><label class="lbl" for="durn">Trajanje</label><select id="durn" style="width:auto">' + [60, 90, 120].map(function (m) { return '<option value="' + m + '"' + ((S.dur || 90) === m ? " selected" : "") + ">" + m + " min</option>"; }).join("") + "</select></div>" +
     '<label class="row" style="gap:8px;font-weight:600;align-self:flex-end;padding-bottom:10px"><input type="checkbox" class="switch" id="repeat"' + (S.repeat ? " checked" : "") + '> Svaki tjedan</label></div>' +
-    (ui.pastWarn ? '<div class="warn">' + ic("alert") + "<span>Ovaj termin je prošao, a rezultat nije spremljen u povijest. Spremi rezultat ili prijeđi na sljedeći termin.</span></div>" : "") +
     '<div class="row">' + (S.when ? '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(gcalUrl({ when: S.when, dur: S.dur, place: S.place })) + '">' + ic("calendar", "sm") + "Dodaj u Google kalendar</a>" : "") +
     '<button class="btn sm" type="button" data-act="nextweek">' + ic("repeat", "sm") + "Sljedeći termin (+7 dana)</button></div>" +
     '<div><label class="lbl" for="headline">Poruka u zaglavlju (samo kad treba)</label><textarea id="headline" rows="2" maxlength="140" placeholder="npr. Danas je Martinje, bit će pića i mesna plata!">' + esc(S.headline || "") + "</textarea>" +
@@ -1182,22 +1188,32 @@ function danasHTML() {
       var on = S.present.indexOf(p.id) >= 0, wi = wait.indexOf(p.id), qq = isQ(p.id);
       return '<button type="button" class="pchip' + (wi >= 0 ? " waiting" : "") + (qq ? " quar" : "") + '"' + (qq ? " disabled" : ' data-pres="' + esc(p.id) + '"') + ' aria-pressed="' + on + '">' + avatar(p.name) + '<span class="nm">' + esc(p.name) + (wi >= 0 ? '<span class="wt">Čeka ' + (wi + 1) + ".</span>" : "") + (qq ? '<span class="wt">Karantena</span>' : "") + '</span><span class="ck">' + ic("check", "sm") + "</span></button>";
     }).join("") + "</div>" +
-    '<div class="row"><button class="btn primary big" type="button" data-act="gen">' + ic("shuffle") + (S.draft ? "Složi ponovno" : "Složi ekipe") + "</button>" +
-    (playingIds().length < S.teamCount * 2 ? '<span class="note">Za ' + S.teamCount + " ekipe treba barem " + S.teamCount * 2 + " igrača.</span>" : "") + "</div></div>";
-  if (S.draft) {
+    '<button class="btn primary big wide" type="button" data-act="toteams">' + ic("shuffle") + "Dalje: složi ekipe (" + playingIds().length + ")</button></div>";
+  return h;
+}
+function ekipeHTML() {
+  var n = playingIds().length, h = "";
+  if (!S.players.length) return danasHTML();
+  h += '<div class="card">' + cardHead("shuffle", "Slaganje ekipa", '<span class="tag" style="font-size:.85rem;padding:5px 11px">Dolazi ' + n + "</span>") +
+    '<div><span class="lbl">Koliko ekipa</span><div class="seg big" role="group" aria-label="Broj ekipa">' + [2, 3, 4].map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (S.teamCount === k) + '">' + k + "</button>"; }).join("") + "</div></div>" +
+    (n < S.teamCount * 2 ? '<div class="warn">' + ic("alert") + "<span>Za " + S.teamCount + " ekipe treba barem " + S.teamCount * 2 + " igrača, a označeno ih je " + n + '. <button class="btn sm" type="button" data-tab="danas">Označi tko dolazi</button></span></div>' :
+      '<button class="btn primary big wide" type="button" data-act="gen">' + ic("shuffle") + (S.draft ? "Složi ponovno" : "Složi ekipe") + "</button>") +
+    (S.draft && S.draft.length !== S.teamCount ? '<p class="note">Prikazani raspored ima ' + S.draft.length + " ekipe. Klikni Složi ponovno za " + S.teamCount + ".</p>" : "") +
+    "</div>";
+  if (!S.draft) return h;
+  {
     var pub = buildPub();
     var avgs = S.draft.map(function (t) { return teamAvg(t.ids); });
     var diff = Math.max.apply(null, avgs) - Math.min.apply(null, avgs);
     var verdict = diff < 0.1 ? "Odlično izjednačeno" : diff < 0.25 ? "Dobro izjednačeno" : "Malo neravnoteže, probaj ponovno";
-    h += '<div class="card">' + cardHead("scale", "Prijedlog ekipa", '<span class="tag" style="font-size:.85rem;padding:5px 11px">Nas je ' + pub.total + "</span>") +
+    h += '<div class="card">' + cardHead("scale", "Ekipe", '<span class="tag" style="font-size:.85rem;padding:5px 11px">Nas je ' + pub.total + "</span>") +
       '<div class="balance">' + ic("scale") + "<span>" + verdict + ' · razlika jačine <b style="font-variant-numeric:tabular-nums">' + diff.toFixed(2) + "</b></span></div>" +
       draftWarnings().map(function (x) { return '<div class="warn' + (x.err ? " err" : "") + '">' + ic("alert") + "<span>" + esc(x.msg) + "</span></div>"; }).join("") +
+      '<p class="note dragtip">' + GRIP + '<span>Igrača premjestiš tako da ga uhvatiš za <b>točkice</b> lijevo od imena i povučeš u drugu ekipu. Jačinu vidiš samo ti.</span></p>' +
       teamCardsHTML(pub, true) +
-      '<p class="note dragtip">' + ic("pass", "sm") + 'Primi igrača i povuci ga u drugu ekipu. Jačinu vidiš samo ti.</p>' +
       ("") +
       '<div class="row">' + (ui.local && !ui.gas ? "" : '<button class="btn primary big" type="button" data-act="publish">' + ic("send") + "Objavi ekipe</button>") + '<button class="btn" type="button" data-act="clear">' + ic("x", "sm") + "Odbaci</button></div></div>" +
-      '<div class="card">' + cardHead("send", "Podijeli prijedlog") + shareBlock(pub) + "</div>" +
-      resultsHTML();
+      '<div class="card">' + cardHead("send", "Podijeli ekipe") + shareBlock(pub) + "</div>";
   }
   return h;
 }
@@ -1239,7 +1255,6 @@ function povijestHTML() {
 function editorHTML(p) {
   var others = S.players.filter(function (o) { return o.id !== p.id; }).sort(function (a, b) { return a.name.localeCompare(b.name, "hr"); });
   return '<div class="editor" id="editor"><div class="ed-top">' + avatar(p.name, "lg") + '<div class="grow"><label class="lbl" for="pname">Ime ili nadimak</label><input type="text" id="pname" value="' + esc(p.name) + '"></div>' + ring(scoreOf(p), "lg") + "</div>" +
-    (S.autoAdj && p.adj ? '<div class="balance">' + ic("trophy") + "<span>Korekcija iz rezultata: <b>" + (p.adj > 0 ? "+" : "") + p.adj.toFixed(2) + "</b> (već uračunata u jačinu)</span></div>" : "") +
     '<div><span class="lbl">Ocjene · 1 slabo, 5 odlično</span><div class="rate">' +
     S.attrs.filter(function (a) { return a.type === "rate"; }).map(function (a) {
       var v = (p.r && p.r[a.id]) || 0;
@@ -1278,8 +1293,7 @@ function igraciHTML() {
 }
 function postavkeHTML() {
   var h = (ui.gas ? '<div class="card">' + cardHead("phone2", "Android aplikacija") + '<p class="note">Kad GitHub napravi aplikaciju, ovdje zalijepi poveznicu na APK datoteku. Prijatelji s Androidom vidjet će gumb za preuzimanje nakon sljedeće objave termina ili ekipa.</p><input type="text" id="apkurl" placeholder="https://github.com/…/releases/latest/download/futsal-ekipe.apk" value="' + esc(S.apk || "") + '"></div>' : "") +
-    '<div class="card">' + cardHead("trophy", "Rezultati") + '<label class="row" style="gap:10px;font-weight:600"><input type="checkbox" class="switch" id="autoadj"' + (S.autoAdj ? " checked" : "") + "> Automatski popravljaj jačinu igrača prema rezultatima</label>" +
-    '<p class="note">Tko često pobjeđuje protiv jačih, dobije malo veću jačinu, i obrnuto. Najviše ±0,75 od tvoje ocjene.</p></div>';
+    '';
   h += '<div class="card">' + cardHead("sliders", "Što se gleda kod igrača") + '<p class="note">Uključi ono što ti je bitno. Težina govori koliko stavka utječe na jačinu igrača i ravnotežu ekipa. Oznake se ravnomjerno dijele po ekipama.</p><div>' +
     S.attrs.map(function (a) {
       return '<div class="attr"><input type="checkbox" class="switch" id="on_' + a.id + '" data-on="' + a.id + '"' + (a.on ? " checked" : "") + ' aria-label="Uključi ' + esc(a.name) + '"><span class="ib' + (a.bad ? " bad" : "") + '">' + ic(attrIcon(a), "sm") + '</span><label for="on_' + a.id + '">' + esc(a.name) + '<div class="kind">' + (a.type === "rate" ? "Ocjena 1 do 5" : a.id === "wantsGoal" ? "Oznaka · dijeli golmane po ekipama" : a.bad ? "Loša oznaka" : "Oznaka") + "</div></label>" +
@@ -1369,6 +1383,7 @@ function renderNow() {
     else if (ui.tab === "povijest") h += povijestHTML();
     else if (ui.tab === "clanovi") h += clanoviHTML();
     else if (ui.tab === "javno") h += publicHTML(PUB, true);
+    else if (ui.tab === "ekipe") h += ekipeHTML();
     else h += danasHTML();
   } else if (ui.isAdmin) {
     h += heroHTML(PUB, rsvpCount(PUB.eventId, PUB.cap) || (PUB.teams && PUB.teams.length ? PUB.total : null));
@@ -1437,7 +1452,10 @@ app.addEventListener("click", function (e) {
       var ids = playingIds();
       var t = makeTeams(ids, S.teamCount);
       if (!t) { toast("Premalo igrača za " + S.teamCount + " ekipe."); return; }
-      S.draft = t; save(); render(); break;
+      S.draft = t; save(); render(); toast("Ekipe su složene."); break;
+    case "toteams":
+      if (ui.local && !ui.gas) location.hash = "ekipe"; else { ui.tab = "ekipe"; render(); }
+      window.scrollTo(0, 0); break;
     case "clear": S.draft = null; save(); render(); break;
     case "publish": publishTeams(); break;
     case "login": ui.login = true; ui.pinErr = ""; render(); var pi = document.getElementById("pin"); if (pi) pi.focus(); break;
@@ -1935,7 +1953,7 @@ function openMap() {
 /* ---------- drag between teams ---------- */
 var drag = null;
 app.addEventListener("pointerdown", function (e) {
-  var li = e.target.closest("li[data-drag]");
+  var grip = e.target.closest(".grip"), li = grip && grip.closest("li[data-drag]");
   if (!li || e.button > 0) return;
   e.preventDefault();
   var r = li.getBoundingClientRect();
@@ -1943,7 +1961,7 @@ app.addEventListener("pointerdown", function (e) {
   try { li.setPointerCapture(e.pointerId); } catch (er) {}
   document.body.style.userSelect = "none"; document.body.style.webkitUserSelect = "none";
 });
-app.addEventListener("mousedown", function (e) { if (e.target.closest("li[data-drag]")) e.preventDefault(); });
+app.addEventListener("mousedown", function (e) { if (e.target.closest(".grip")) e.preventDefault(); });
 function dragMove(e) {
   if (!drag || e.pointerId !== drag.pid) return;
   if (!drag.ghost) {
@@ -1999,7 +2017,7 @@ if (GAS) {
 var use = window.claude && window.claude.use;
 if (!use) {
   ui.local = true;
-  var TABS = ["danas", "igraci", "povijest", "postavke"];
+  var TABS = ["danas", "ekipe", "igraci", "postavke"];
   var fromHash = function () {
     var h = location.hash.slice(1);
     ui.tab = TABS.indexOf(h) >= 0 ? h : "danas"; ui.edit = null; ui.q = "";

@@ -80,6 +80,13 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        // leaving the app: write any pending change to the phone's storage right away
+        web.evaluateJavascript("window.__fePause && window.__fePause()", null);
+    }
+
+    @Override
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
